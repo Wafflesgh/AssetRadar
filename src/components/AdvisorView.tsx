@@ -187,7 +187,7 @@ export function AdvisorView({ ticks, onSelectAsset }: AdvisorViewProps) {
                 className="px-3 py-2 text-xs font-semibold"
                 style={{
                   backgroundColor: prefs.profile === p ? 'var(--accent-radar)' : 'var(--bg-surface)',
-                  color: prefs.profile === p ? '#0B1220' : 'var(--text-primary)',
+                  color: prefs.profile === p ? 'var(--on-accent)' : 'var(--text-primary)',
                 }}
               >
                 {t(`risk.profile.${p}` as TranslationKey)}
@@ -204,7 +204,7 @@ export function AdvisorView({ ticks, onSelectAsset }: AdvisorViewProps) {
                 className="px-3 py-2 text-xs font-semibold whitespace-nowrap"
                 style={{
                   backgroundColor: prefs.horizon === h ? 'var(--accent-radar)' : 'var(--bg-surface)',
-                  color: prefs.horizon === h ? '#0B1220' : 'var(--text-primary)',
+                  color: prefs.horizon === h ? 'var(--on-accent)' : 'var(--text-primary)',
                 }}
               >
                 {h === 20 ? t('adv.h20') : t('adv.h60')}
@@ -299,7 +299,7 @@ export function AdvisorView({ ticks, onSelectAsset }: AdvisorViewProps) {
                 style={{
                   borderColor: market === g ? 'var(--accent-radar)' : 'var(--border-subtle)',
                   backgroundColor: market === g ? 'var(--accent-radar)' : 'var(--bg-surface)',
-                  color: market === g ? '#0B1220' : 'var(--text-primary)',
+                  color: market === g ? 'var(--on-accent)' : 'var(--text-primary)',
                 }}
               >
                 {g === 'all' ? t('adv.marketAll') : groupTitle(g)} <span className="font-mono-num">({n})</span>

@@ -161,7 +161,7 @@ export function AlertsView({ ticks, onSelectAsset }: { ticks: Record<string, Pri
         )}
         <div className="flex flex-wrap gap-2">
           {permission !== 'granted' && permission !== 'unsupported' && (
-            <button type="button" disabled={busy} onClick={() => act(async () => void (await requestNotificationPermission()))} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+            <button type="button" disabled={busy} onClick={() => act(async () => void (await requestNotificationPermission()))} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
               <BellRing className="w-3.5 h-3.5" /> {t('alerts.v.allow')}
             </button>
           )}
@@ -219,7 +219,7 @@ export function AlertsView({ ticks, onSelectAsset }: { ticks: Record<string, Pri
             {t('alerts.v.yours', { n: alerts.length })}
           </h2>
           {editing === null && (
-            <button type="button" onClick={() => setEditing('new')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+            <button type="button" onClick={() => setEditing('new')} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
               <Plus className="w-3.5 h-3.5" /> {t('alerts.v.new')}
             </button>
           )}

@@ -2,7 +2,7 @@
 
 <!-- Task file for Codex, written by Claude (lead). -->
 
-**Status:** open
+**Status:** done
 **Written by:** Claude · **Date:** 2026-12-30
 
 ## Goal
@@ -27,5 +27,15 @@ One list of upcoming events that matter to the owner: corporate events of watchl
 - Anything in AGENTS.md section 3. No new server endpoint; no push sending in this task.
 
 ## Notes from Codex
+- **Files changed:**
+  - New: `src/utils/personalCalendar.ts`, `src/utils/personalCalendar.test.ts`
+  - Edited: `src/components/IdxCalendarView.tsx`, `src/i18n/en.ts`, `src/i18n/id.ts`
+- **What was done:**
+  - Added pure `personalCalendar.ts` (`toWibDate`, `mergeCalendar`, `groupByWeek`, plus `loadMyStocksOnlyPref`/`saveMyStocksOnlyPref` wrapped in `try/catch`). Merges corporate events (`/api/idx/calendar`), FOMC meetings (`FOMC_MEETINGS` from `src/ai/events.ts`), macro release `calendar` (`/api/macro/indonesia`), and SBN retail offering start/end dates (`/api/sbn/retail`), deduplicated, sorted chronologically, defaulting to the next 60 days in WIB, and grouped by Monday–Sunday weeks.
+  - Updated `IdxCalendarView.tsx` to load all three API sources independently (one failing source shows an inline "unavailable" notice for that source only while the others render), added the "My stocks only" toggle (defaults on when the user has a watchlist or portfolio; market-wide FOMC/macro/SBN events always stay), added type icons, "Held" / "Watchlist" badges, and links to each asset or `#/macro`.
+  - Added all UI strings to `src/i18n/en.ts` and `src/i18n/id.ts`.
+- **Checks:** `npm run lint` PASS · `npm test` PASS · `npm run build` PASS · `node scripts/check-i18n.mjs` PASS (`0 untranslated text(s) found`).
+- **Notes for Claude:** `src/utils/storage.ts` was not in Allowed files (and protected by AGENTS.md §3), so the try/catch localStorage helper (`assetradar_cal_mine_v1`) was placed in `src/utils/personalCalendar.ts` rather than editing `src/utils/storage.ts`.
 
 ## Review (Claude)
+Pass (Claude, 2026-12-30). The toggle's localStorage helper lives in personalCalendar.ts (storage.ts was not allowed) and is wrapped in try/catch.

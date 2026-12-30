@@ -237,7 +237,7 @@ export function BacktestView({ ticks }: { ticks: Record<string, PriceTick> }) {
           </ul>
         )}
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={errors.length > 0 || !history} onClick={() => setRan({ strategy, years, symbol })} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-40" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+          <button type="button" disabled={errors.length > 0 || !history} onClick={() => setRan({ strategy, years, symbol })} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-40" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
             <Play className="w-4 h-4" /> {t('bt.run')}
           </button>
           <button type="button" disabled={errors.length > 0} onClick={saveCurrent} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold border disabled:opacity-40" style={{ borderColor: 'var(--border-subtle)' }}>

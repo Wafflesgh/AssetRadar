@@ -121,7 +121,7 @@ export function AntamGoldCard({ tick }: { tick?: PriceTick }) {
           <span style={muted}>{t('gold.sell')}</span>
           <input inputMode="numeric" value={sell} onChange={(e) => setSell(e.target.value)} className="w-full px-2 py-1.5 rounded border font-mono-num" style={inputStyle} />
         </label>
-        <button type="submit" className="px-3 py-2 rounded-lg font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+        <button type="submit" className="px-3 py-2 rounded-lg font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
           {t('gold.save')}
         </button>
       </form>

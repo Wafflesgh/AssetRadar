@@ -2,7 +2,7 @@
 
 <!-- Task file for Codex, written by Claude (lead). -->
 
-**Status:** open
+**Status:** done
 **Written by:** Claude · **Date:** 2026-12-30
 
 ## Goal
@@ -30,5 +30,16 @@
 - Anything in AGENTS.md section 3. No server change, no new data source, no projection of future returns.
 
 ## Notes from Codex
+- **Files changed:**
+  - New: `src/utils/stressTest.ts`, `src/utils/stressTest.test.ts`, `src/components/PortfolioStressTest.tsx`
+  - Edited: `src/utils/router.ts`, `src/utils/router.test.ts`, `src/components/PortfolioView.tsx`, `src/i18n/en.ts`, `src/i18n/id.ts`
+- **What was done:**
+  - Added pure `stressTest.ts` with the 6 fixed crisis episodes (`gfc2008`, `taper2013`, `china2015`, `rupiah2018`, `covid2020`, `rates2022`), daily Rupiah-converted basket path (using daily FX closes for USD/foreign assets), episode return, deepest drop inside the episode, days to bottom, recovery days after episode end (or `null` when not recovered within 2 years), worst-contributing holding, covered portfolio share, and explicit exclusion of uncovered holdings (never estimated).
+  - Added `'stress'` to `PORTFOLIO_TABS` (`#/portfolio/stress`) next to `'annual'` with route test coverage.
+  - Built lazy-loaded `PortfolioStressTest.tsx` caching each symbol's full daily history once in a `useRef` cache across all episodes, showing the survivorship caution and the required "Information and education only, not investment advice." disclaimer.
+  - Added all UI strings in `src/i18n/en.ts` and `src/i18n/id.ts`.
+- **Checks:** `npm run lint` PASS · `npm test` PASS (453/453) · `npm run build` PASS · `node scripts/check-i18n.mjs` PASS (`0 untranslated text(s) found`).
+- **Could not check / notes:** Live browser check with real `/api/market/daily` responses not run; unit tests cover weighted returns, uncovered holdings + covered share, recovery days (both recovered and >2y), and daily USD/IDR conversion.
 
 ## Review (Claude)
+Pass (Claude, 2026-12-30). Production build shows all 6 episodes with real history (e.g. COVID 2020 -21.3%, recovery 23 days). closeOn is a binary search, so the daily path stays fast. First open in the dev server is slow only because Vite compiles the chunk.

@@ -264,7 +264,7 @@ export function ScreenerView({ onSelectAsset, onCompare }: ScreenerViewProps) {
           {picked.length > 0 && (
             <span className="inline-flex items-center gap-2">
               <span style={muted}>{t('scr.picked', { n: picked.length })}</span>
-              <button type="button" disabled={picked.length < 2} onClick={() => onCompare(picked)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-40" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+              <button type="button" disabled={picked.length < 2} onClick={() => onCompare(picked)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-40" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
                 <GitCompare className="w-3.5 h-3.5" /> {t('cmp.title')}
               </button>
               <button type="button" onClick={() => setPicked([])} className="text-xs underline" style={muted}>

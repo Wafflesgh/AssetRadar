@@ -94,7 +94,7 @@ export function SettingsView({
               style={{
                 backgroundColor: lang === l ? 'var(--accent-radar)' : 'var(--bg-surface-subtle)',
                 borderColor: lang === l ? 'var(--accent-radar)' : 'var(--border-subtle)',
-                color: lang === l ? '#0B1220' : 'var(--text-primary)',
+                color: lang === l ? 'var(--on-accent)' : 'var(--text-primary)',
               }}
             >
               {l === 'en' ? t('lang.en') : t('lang.id')}
@@ -226,7 +226,7 @@ export function SettingsView({
                     ? 'var(--accent-radar)'
                     : 'var(--bg-surface-subtle)',
                   borderColor: active ? 'var(--accent-radar)' : 'var(--border-subtle)',
-                  color: active ? '#0B1220' : 'var(--text-primary)',
+                  color: active ? 'var(--on-accent)' : 'var(--text-primary)',
                 }}
               >
                 {tf.label} ({t(`tf.${tf.interval}` as TranslationKey)})

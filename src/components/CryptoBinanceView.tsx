@@ -445,7 +445,7 @@ function PairView({
               className="px-2.5 py-1 rounded-md border text-xs font-mono-num font-semibold"
               style={{
                 backgroundColor: tf === x ? 'var(--accent-radar)' : 'var(--bg-surface-subtle)',
-                color: tf === x ? '#0B1220' : 'var(--text-primary)',
+                color: tf === x ? 'var(--on-accent)' : 'var(--text-primary)',
                 borderColor: 'var(--border-subtle)',
               }}
             >

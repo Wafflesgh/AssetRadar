@@ -47,6 +47,7 @@ const STORAGE_KEYS = {
   DIVIDENDS_DISMISSED: 'assetradar_dividend_dismissed_v1',
   GOLD_PRICES: 'assetradar_gold_prices_v1',
   STRATEGIES: 'assetradar_strategies_v1',
+  GOALS: 'assetradar_goals_v1',
 } as const;
 
 export function getLastVisit(): LastVisit | null {
@@ -764,6 +765,18 @@ export function getStrategiesRaw(): unknown {
 
 export function saveStrategies(list: unknown[]): void {
   tracked('strategies', () => safeSet(STORAGE_KEYS.STRATEGIES, JSON.stringify(list)));
+}
+
+// ---- Savings goals and target allocation (synced) ------------------------------------------------------
+
+registerSyncAdapter('goals', listAdapter(STORAGE_KEYS.GOALS));
+
+export function getGoalsRaw(): unknown {
+  return readJson(STORAGE_KEYS.GOALS);
+}
+
+export function saveGoals(list: unknown[]): void {
+  tracked('goals', () => safeSet(STORAGE_KEYS.GOALS, JSON.stringify(list)));
 }
 
 // ---- Language and number format ---------------------------------------------------------------

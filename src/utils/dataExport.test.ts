@@ -22,6 +22,10 @@ const fixtures: Record<SyncCollection, Record<string, unknown>> = {
   dividends: { d1: { id: 'd1', symbol: 'BBCA.JK', exDate: '2026-11-16', amount: 100 } },
   goldPrices: { g1: { id: 'g1', date: '2026-11-16', buybackPerGram: 1000 } },
   paper: { account: { id: 'account', kind: 'account', startedAt: NOW, startCash: 1000000, jciStart: null } },
+  goals: {
+    goal1: { id: 'goal1', kind: 'goal', name: 'Emergency fund', amountIdr: 50_000_000, targetDate: '2028-01-01', linked: 'all' },
+    allocation: { id: 'allocation', kind: 'allocation', stocks: 60, gold: 25, crypto: 5, other: 10 },
+  },
 };
 const file = (collections: DataExport['collections']): DataExport => ({ app: 'AssetRadar', version: 1, exportedAt: NOW, collections });
 

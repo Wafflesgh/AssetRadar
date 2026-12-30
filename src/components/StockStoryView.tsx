@@ -18,6 +18,7 @@ import {
   type FinancialStatements,
 } from '../services/marketDataService.ts';
 import { drawdownEpisodes, priceFacts, ratioYears, sentimentFacts, STORY_HORIZONS, type StoryHorizon } from '../utils/stockStory.ts';
+import { earningsReaction, extractReportDates } from '../utils/earningsReaction.ts';
 import { exDividendPrices, dividendYieldPct, summarizeDividends } from '../utils/dividendYield.ts';
 import type { CalendarEvent } from '../utils/corporateCalendar.ts';
 import { STORY_GROUPS } from '../utils/router.ts';
@@ -53,6 +54,7 @@ const loadBars = (s: string) => fetchDailyHistory(s).then((d) => d.bars.map((b) 
 const loadTrace = (s: string): Promise<AssetTracePayload> => fetchAssetTrace(s);
 const loadEvents = (s: string): Promise<CalendarEvent[]> => fetchCorporateCalendar(s).then((d) => d.events);
 const loadRatios = (s: string): Promise<FinancialStatements> => fetchFinancialStatements(s, 'annual');
+const loadQuarterly = (s: string): Promise<FinancialStatements> => fetchFinancialStatements(s, 'quarterly');
 
 interface StockStoryViewProps {
   symbol?: string;
@@ -71,6 +73,10 @@ export function StockStoryView({ symbol, ticks, onPick, onSelectAsset }: StockSt
   const trace = useSymbolSource(story?.symbol, loadTrace, retry);
   const events = useSymbolSource(story?.symbol, loadEvents, retry);
   const statements = useSymbolSource(story?.symbol, loadRatios, retry);
+  const quarterly = useSymbolSource(story?.group === 'usStock' ? story.symbol : undefined, loadQuarterly, retry);
+  const benchmarkSymbol = story ? (story.group === 'idStock' ? '^JKSE' : '^GSPC') : undefined;
+  const benchmarkLabel = story?.group === 'idStock' ? 'IHSG' : 'S&P 500';
+  const benchmarkBars = useSymbolSource(benchmarkSymbol, loadBars, retry);
 
   const episodes = useMemo(() => bars.status === 'ready' ? drawdownEpisodes(bars.data) : [], [bars]);
   const price = useMemo(() => (bars.status === 'ready' ? priceFacts(bars.data) : null), [bars]);
@@ -80,6 +86,23 @@ export function StockStoryView({ symbol, ticks, onPick, onSelectAsset }: StockSt
   const exPrices = useMemo(() => story && bars.status === 'ready' && events.status === 'ready'
     ? exDividendPrices(story.symbol, events.data, bars.data, today) : [], [story, bars, events, today]);
   const ratios = useMemo(() => (statements.status === 'ready' ? ratioYears(statements.data.rows) : []), [statements]);
+  const reportDates = useMemo(() => {
+    if (!story) return { source: 'none' as const, items: [] };
+    const qRows = quarterly.status === 'ready' ? quarterly.data.rows : [];
+    const evs = events.status === 'ready' ? events.data : [];
+    return extractReportDates(qRows, evs, today);
+  }, [story, quarterly, events, today]);
+  const reactions = useMemo(() => {
+    if (bars.status !== 'ready' || reportDates.items.length === 0) return null;
+    const mkt = benchmarkBars.status === 'ready' ? benchmarkBars.data : undefined;
+    return earningsReaction(reportDates.items, bars.data, mkt);
+  }, [bars, reportDates, benchmarkBars]);
+  const earnState: 'loading' | 'ready' | 'error' =
+    bars.status === 'loading' || (story?.group === 'usStock' ? quarterly.status === 'loading' : events.status === 'loading')
+      ? 'loading'
+      : bars.status === 'error'
+        ? 'error'
+        : 'ready';
   const tick = story ? ticks[story.symbol] : undefined;
   const livePrice = tick && !tick.fromSnapshot ? tick.price : price?.last;
   const yieldPct = dividends ? dividendYieldPct(dividends.ttm, livePrice) : null;
@@ -331,6 +354,71 @@ export function StockStoryView({ symbol, ticks, onPick, onSelectAsset }: StockSt
                 <p className="text-sm" style={muted}>
                   {t('story.noRatios')}
                 </p>
+              )}
+            </Panel>
+
+            {/* Earnings reaction history */}
+            <Panel title={t('story.earn.title')} state={earnState} onRetry={() => setRetry((n) => n + 1)}>
+              <p className="text-xs" style={muted}>{t('story.earn.note')}</p>
+              {reportDates.source === 'none' ? (
+                <p className="text-sm" style={muted}>{t('story.earn.unavailable')}</p>
+              ) : !reactions || reactions.count === 0 ? (
+                <p className="text-sm" style={muted}>{t('story.earn.noOverlap')}</p>
+              ) : (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap gap-2 text-xs">
+                    <span className="px-2 py-1 rounded-md font-semibold" style={{ backgroundColor: 'var(--bg-surface-subtle)' }}>
+                      {t('story.earn.basedOn', { n: reactions.count })}
+                    </span>
+                    {reactions.positiveShare1 !== null && (
+                      <span className="px-2 py-1 rounded-md font-mono-num" style={{ backgroundColor: 'var(--bg-surface-subtle)' }}>
+                        {t('story.earn.riseShare')}: <b>{formatNumber(reactions.positiveShare1 * 100, 0)}%</b>
+                      </span>
+                    )}
+                    {reactions.median1 !== null && (
+                      <span className="px-2 py-1 rounded-md font-mono-num" style={{ backgroundColor: 'var(--bg-surface-subtle)' }}>
+                        {t('story.earn.median1')}: <b style={{ color: tone(reactions.median1) }}>{pct(reactions.median1)}</b>
+                        {reactions.spread1 && <span style={muted}> ({t('story.earn.spread', { min: pct(reactions.spread1.min), max: pct(reactions.spread1.max) })})</span>}
+                      </span>
+                    )}
+                    {reactions.median5 !== null && (
+                      <span className="px-2 py-1 rounded-md font-mono-num" style={{ backgroundColor: 'var(--bg-surface-subtle)' }}>
+                        {t('story.earn.median5')}: <b style={{ color: tone(reactions.median5) }}>{pct(reactions.median5)}</b>
+                        {reactions.spread5 && <span style={muted}> ({t('story.earn.spread', { min: pct(reactions.spread5.min), max: pct(reactions.spread5.max) })})</span>}
+                      </span>
+                    )}
+                  </div>
+                  {reactions.count < 4 && <p className="text-xs" style={muted}>{t('story.earn.fewNote')}</p>}
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="text-[11px] uppercase tracking-wide text-left" style={muted}>
+                          <th className="py-1 pr-2 font-semibold">{t('story.earn.colDate')}</th>
+                          <th className="py-1 px-2 font-semibold text-right">{t('story.earn.colPlus1')}</th>
+                          <th className="py-1 px-2 font-semibold text-right">{t('story.earn.colPlus5')}</th>
+                          <th className="py-1 pl-2 font-semibold text-right">{t('story.earn.colVsMkt', { mkt: benchmarkLabel })}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {reactions.rows.map((row) => (
+                          <tr key={row.date} className="border-t font-mono-num" style={{ borderColor: 'var(--border-subtle)' }}>
+                            <td className="py-1.5 pr-2 whitespace-nowrap">
+                              {fmtDate(row.date)}
+                              {row.label && <span className="ml-1.5 text-[10px]" style={muted}>{row.label}</span>}
+                            </td>
+                            <td className="py-1.5 px-2 text-right whitespace-nowrap" style={{ color: tone(row.ret1) }}>{pct(row.ret1)}</td>
+                            <td className="py-1.5 px-2 text-right whitespace-nowrap" style={{ color: row.ret5 === null ? 'var(--text-secondary)' : tone(row.ret5) }}>
+                              {pct(row.ret5)}
+                            </td>
+                            <td className="py-1.5 pl-2 text-right whitespace-nowrap" style={muted}>
+                              {row.vsMarket1 !== null ? pct(row.vsMarket1) : '—'} / {row.vsMarket5 !== null ? pct(row.vsMarket5) : '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               )}
             </Panel>
           </div>

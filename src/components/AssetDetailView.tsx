@@ -445,7 +445,7 @@ export function AssetDetailView({
                       backgroundColor: isActive
                         ? 'var(--accent-radar)'
                         : 'var(--bg-surface-subtle)',
-                      color: isActive ? '#0B1220' : 'var(--text-primary)',
+                      color: isActive ? 'var(--on-accent)' : 'var(--text-primary)',
                     }}
                   >
                     {tf.label}
@@ -518,7 +518,7 @@ export function AssetDetailView({
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 whitespace-nowrap self-start sm:self-center"
                 style={{
                   backgroundColor: 'var(--accent-radar)',
-                  color: '#0B1220',
+                  color: 'var(--on-accent)',
                 }}
               >
                 {t('detail.showTv1d')}

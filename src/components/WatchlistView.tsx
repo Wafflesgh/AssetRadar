@@ -81,7 +81,7 @@ export function WatchlistView({
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap"
             style={{
               backgroundColor: 'var(--accent-radar)',
-              color: '#0B1220',
+              color: 'var(--on-accent)',
             }}
           >
             <Radar className="w-4 h-4" />

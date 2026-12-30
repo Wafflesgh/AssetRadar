@@ -204,7 +204,7 @@ function Intro({ onStart }: { onStart: () => void }) {
         type="button"
         onClick={onStart}
         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold"
-        style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}
+        style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
       >
         {tr('rp.start')}
         <ArrowRight className="w-4 h-4" />
@@ -308,7 +308,7 @@ function Questionnaire({ onFinish, onCancel }: { onFinish: (answers: number[]) =
           onClick={next}
           disabled={selected === null}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
-          style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}
+          style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
         >
           {isLast ? tr('rp.seeResult') : tr('rp.next')}
           <ArrowRight className="w-4 h-4" />
@@ -356,7 +356,7 @@ function ResultView({ result, onChange, onRetake, onSelectAsset, onGoToAdvisor }
             type="button"
             onClick={onGoToAdvisor}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold"
-            style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}
+            style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
           >
             <BrainCircuit className="w-4 h-4" />
             {tr('rp.seeAdvisor')}
@@ -392,7 +392,7 @@ function ResultView({ result, onChange, onRetake, onSelectAsset, onGoToAdvisor }
             className="px-1 py-2.5 text-xs sm:text-sm font-semibold"
             style={{
               backgroundColor: tab === id ? 'var(--accent-radar)' : 'var(--bg-surface)',
-              color: tab === id ? '#0B1220' : 'var(--text-primary)',
+              color: tab === id ? 'var(--on-accent)' : 'var(--text-primary)',
             }}
           >
             {k(`rp.tab.${id}`)}
@@ -803,7 +803,7 @@ function CustomizeTab({ sample, current, profileLabel, onSave, onReset }: Custom
           }}
           disabled={!valid || unchanged}
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
-          style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}
+          style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
         >
           <Check className="w-4 h-4" />
           {tr('rp.save')}

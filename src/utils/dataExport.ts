@@ -4,6 +4,7 @@ import { parseForwardLog } from '../ai/forwardTest.ts';
 import { parseAlerts } from './alerts.ts';
 import { parseStrategies } from './backtest.ts';
 import { parseGoldEntries } from './goldBar.ts';
+import { parseGoalsItems } from './goals.ts';
 import { validateEntry } from './journal.ts';
 import { parsePaperItems } from './paperTrading.ts';
 import { parsePortfolioImport } from './portfolio.ts';
@@ -56,6 +57,10 @@ function validValue(col: SyncCollection, id: string, v: unknown): boolean {
     case 'paper': {
       const parsed = parsePaperItems([v]);
       return !!parsed.account || parsed.orders.length === 1;
+    }
+    case 'goals': {
+      const parsed = parseGoalsItems([v]);
+      return !!parsed.allocation || parsed.goals.length === 1;
     }
   }
 }

@@ -16,7 +16,7 @@ import { PortfolioConcentration } from './PortfolioConcentration.tsx';
 import { PortfolioJournal } from './PortfolioJournal.tsx';
 import { assetName } from '../i18n/assetNames.ts';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { Download, Pencil, Plus, Trash2, Upload, Wallet, X } from 'lucide-react';
+import { Download, FileSpreadsheet, Pencil, Plus, RotateCcw, Trash2, Upload, Wallet, X } from 'lucide-react';
 import { Cell, Pie, PieChart } from 'recharts';
 import { AssetConfig, PriceTick, getAssetBySymbol } from '../config/assets.ts';
 import { INSTRUMENTS, PROFILE_ALLOCATIONS, PROFILE_INFO, profileForAnswers, type Allocation } from '../config/riskProfiles.ts';
@@ -41,9 +41,14 @@ import { getPortfolioTxs, getSavedRiskResult, savePortfolioTxs } from '../utils/
 import { onSyncApplied } from '../services/syncService.ts';
 
 import { useGoldPrices } from './AntamGoldCard.tsx';
+import { applyBrokerImport } from '../utils/brokerImport.ts';
+import { BrokerImportDialog } from './BrokerImportDialog.tsx';
 import { goldValuation } from '../utils/goldBar.ts';
 
 const PortfolioAnalytics = lazy(() => import('./PortfolioAnalytics.tsx').then((m) => ({ default: m.PortfolioAnalytics })));
+const PortfolioAnnualReport = lazy(() => import('./PortfolioAnnualReport.tsx').then((m) => ({ default: m.PortfolioAnnualReport })));
+const PortfolioStressTest = lazy(() => import('./PortfolioStressTest.tsx').then((m) => ({ default: m.PortfolioStressTest })));
+const PortfolioGoals = lazy(() => import('./PortfolioGoals.tsx').then((m) => ({ default: m.PortfolioGoals })));
 import { AssetSearch } from './AssetSearch.tsx';
 
 const CLASS_META: Record<AssetClass, { color: string }> = {
@@ -123,6 +128,8 @@ export function PortfolioView({ ticks, onSelectAsset }: PortfolioViewProps) {
   // Another device changed the portfolio (sync)
   useEffect(() => onSyncApplied(['portfolio'], () => setTxs(getPortfolioTxs<PortfolioTx>())), []);
   const [draft, setDraft] = useState<Draft | null>(null);
+  const [brokerOpen, setBrokerOpen] = useState(false);
+  const [undoSnapshot, setUndoSnapshot] = useState<PortfolioTx[] | null>(null);
   const [journalRequest, setJournalRequest] = useState<{ symbol: string; txId: string } | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
@@ -253,6 +260,21 @@ export function PortfolioView({ ticks, onSelectAsset }: PortfolioViewProps) {
     }
   };
 
+  const doBrokerImport = (okTxs: PortfolioTx[]) => {
+    const { next, undoSnapshot: snap } = applyBrokerImport(txs, okTxs);
+    setUndoSnapshot(snap);
+    persist(next);
+    setBrokerOpen(false);
+    setNotice(tr('broker.imported', { n: okTxs.length }));
+  };
+
+  const doUndoImport = () => {
+    if (!undoSnapshot) return;
+    persist(undoSnapshot);
+    setUndoSnapshot(null);
+    setNotice(tr('broker.undone'));
+  };
+
   const card = { backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' };
   const sortedTxs = [...txs].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 
@@ -269,8 +291,11 @@ export function PortfolioView({ ticks, onSelectAsset }: PortfolioViewProps) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => startEdit()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+            <button type="button" onClick={() => startEdit()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
               <Plus className="w-4 h-4" /> {tr('pf.add')}
+            </button>
+            <button type="button" onClick={() => { navigate('positions'); setBrokerOpen((v) => !v); }} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold border" style={{ borderColor: 'var(--border-subtle)' }}>
+              <FileSpreadsheet className="w-4 h-4" /> {tr('broker.openBtn')}
             </button>
             <button type="button" onClick={doExport} disabled={!txs.length} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold border disabled:opacity-40" style={{ borderColor: 'var(--border-subtle)' }}>
               <Download className="w-4 h-4" /> {tr('pf.export')}
@@ -292,10 +317,22 @@ export function PortfolioView({ ticks, onSelectAsset }: PortfolioViewProps) {
         </div>
         {notice && (
           <p role="status" className="text-xs flex items-center justify-between gap-2 p-2 rounded-lg" style={{ backgroundColor: 'var(--bg-surface-subtle)' }}>
-            {notice}
-            <button type="button" aria-label={tr('pf.dismiss')} onClick={() => setNotice(null)}>
-              <X className="w-3.5 h-3.5" />
-            </button>
+            <span>{notice}</span>
+            <span className="inline-flex items-center gap-2">
+              {undoSnapshot && (
+                <button
+                  type="button"
+                  onClick={doUndoImport}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded border text-xs font-semibold"
+                  style={{ borderColor: 'var(--accent-radar)', color: 'var(--accent-radar)' }}
+                >
+                  <RotateCcw className="w-3 h-3" /> {tr('broker.undoBtn')}
+                </button>
+              )}
+              <button type="button" aria-label={tr('pf.dismiss')} onClick={() => setNotice(null)}>
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </span>
           </p>
         )}
       </section>
@@ -307,6 +344,9 @@ export function PortfolioView({ ticks, onSelectAsset }: PortfolioViewProps) {
       </nav>
       {section === 'summary' && <PortfolioSummary positions={open} ticks={ticks} total={total} realized={realized} unrealized={unrealized} onSelectAsset={onSelectAsset} />}
       <div hidden={section !== 'positions'} className="space-y-6 min-w-0">
+      {brokerOpen && (
+        <BrokerImportDialog existing={txs} onImport={doBrokerImport} onClose={() => setBrokerOpen(false)} />
+      )}
       {draft && (
         <TxForm draft={draft} setDraft={setDraft} errors={errors} ticks={ticks} onCancel={() => setDraft(null)} onSave={saveDraft} />
       )}
@@ -546,6 +586,24 @@ export function PortfolioView({ ticks, onSelectAsset }: PortfolioViewProps) {
         </Suspense>
       )}
 
+      {section === 'annual' && (
+        <Suspense fallback={<p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{t('annual.loading')}</p>}>
+          <PortfolioAnnualReport txs={txs} />
+        </Suspense>
+      )}
+
+      {section === 'stress' && (
+        <Suspense fallback={<p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{t('stress.loading')}</p>}>
+          <PortfolioStressTest positions={open} />
+        </Suspense>
+      )}
+
+      {section === 'goals' && (
+        <Suspense fallback={<p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{t('goals.loading')}</p>}>
+          <PortfolioGoals positions={open} />
+        </Suspense>
+      )}
+
       <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
         {tr('pf.footer')}
       </p>
@@ -678,7 +736,7 @@ function TxForm({
         </ul>
       )}
       <div className="flex gap-2">
-        <button type="button" onClick={onSave} className="px-4 py-2 rounded-lg text-sm font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+        <button type="button" onClick={onSave} className="px-4 py-2 rounded-lg text-sm font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
           {tr('common.save')}
         </button>
         <button type="button" onClick={onCancel} className="px-4 py-2 rounded-lg text-sm font-semibold border" style={{ borderColor: 'var(--border-subtle)' }}>

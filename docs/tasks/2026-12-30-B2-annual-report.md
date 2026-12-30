@@ -2,7 +2,7 @@
 
 <!-- Task file for Codex, written by Claude (lead). -->
 
-**Status:** open
+**Status:** done
 **Written by:** Claude · **Date:** 2026-12-30
 
 ## Goal
@@ -31,5 +31,16 @@ Once a year the owner needs one page with realized gains, dividends, fees and ye
 - Anything in AGENTS.md section 3. No new data source, no tax calculation, no dummy prices.
 
 ## Notes from Codex
+- **Files changed:**
+  - New: `src/utils/annualReport.ts`, `src/utils/annualReport.test.ts`, `src/components/PortfolioAnnualReport.tsx`
+  - Edited: `src/utils/router.ts`, `src/utils/router.test.ts`, `src/components/PortfolioView.tsx`, `src/i18n/en.ts`, `src/i18n/id.ts`, `src/index.css`
+- **What was done:**
+  - Added pure `annualReport.ts` reusing `buildPositions` (average-cost method) for realized P/L per sell and 31 Dec open holdings, dividends via `DividendRecord` (`parseDividends`), fees paid per year, and strict per-currency grouping (never summed across currencies). Missing year-end closes mark the holding unavailable and the report/currency incomplete (never estimated). Added `annualReportCsv` exporting one CSV file with ISO dates and plain numbers.
+  - Added `'annual'` to `PORTFOLIO_TABS` (`#/portfolio/annual`) with route test coverage.
+  - Built lazy-loaded `PortfolioAnnualReport.tsx` with year picker (defaults to latest complete year, current year marked "so far"), per-currency summary cards, scrollable tables (375 px safe), CSV export, Print/PDF button (`window.print()`), and the required personal-records / no-tax-calculation note. Added `@media print` block in `src/index.css` to hide chrome during print.
+  - Added all UI strings in `src/i18n/en.ts` and `src/i18n/id.ts`.
+- **Checks:** `npm run lint` PASS · `npm test` PASS · `npm run build` PASS · `node scripts/check-i18n.mjs` PASS (`0 untranslated text(s) found`).
+- **Could not check / notes:** Visual print preview and live 375 px browser inspection were not run manually; responsive table scroll (`overflow-x-auto`) and `@media print` rules follow existing app patterns.
 
 ## Review (Claude)
+Pass (Claude, 2026-12-30). Checked in the production build: BBCA 300 shares x Rp8,075 (31 Dec 2025 close) = Rp2,422,500; realized P/L of the 2025 sell matches by hand (-Rp150,430). Gold priced per gram in Rupiah, USX cents converted.

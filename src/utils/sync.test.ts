@@ -56,6 +56,26 @@ test('merge: portfolio transactions are merged by id, none is lost', () => {
   assert.deepEqual(Object.keys(merged.portfolio ?? {}).sort(), ['a', 'b', 'c', 'd']);
 });
 
+test('merge: goals collection uses newest-wins and null tombstones', () => {
+  const T = NOW - 1000;
+  const local = {
+    goals: {
+      g1: { v: { id: 'g1', name: 'Old', amountIdr: 10_000_000, targetDate: '2028-01-01', linked: 'all' }, t: T + 100 },
+      g2: { v: null, t: T + 500 },
+    },
+  };
+  const remote = {
+    goals: {
+      g1: { v: { id: 'g1', name: 'New', amountIdr: 20_000_000, targetDate: '2028-01-01', linked: 'all' }, t: T + 200 },
+      g2: { v: { id: 'g2', name: 'Deleted', amountIdr: 5_000_000, targetDate: '2028-01-01', linked: 'all' }, t: T + 300 },
+    },
+  };
+  const { merged, summary } = mergeSyncData(local, remote, { now: NOW });
+  assert.equal((merged.goals?.g1.v as { name: string }).name, 'New');
+  assert.equal(merged.goals?.g2.v, null);
+  assert.equal(summary.goals?.toRemote.deleted, 1);
+});
+
 test('merge: equal values are not counted as conflicts; key order does not matter', () => {
   const { summary } = mergeSyncData(
     { riskResult: { r: { v: { a: 1, b: 2 }, t: 10 } } },

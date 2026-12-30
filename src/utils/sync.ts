@@ -22,6 +22,7 @@ export const SYNC_COLLECTIONS = [
   'dividends',
   'goldPrices',
   'paper',
+  'goals',
 ] as const;
 
 export type SyncCollection = (typeof SYNC_COLLECTIONS)[number];
@@ -39,6 +40,7 @@ export const COLLECTION_LABELS: Record<SyncCollection, string> = {
   dividends: 'Dividends received',
   goldPrices: 'Gold buyback prices',
   paper: 'Paper trading',
+  goals: 'Goals & target mix',
 };
 
 export interface SyncItem {

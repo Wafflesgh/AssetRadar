@@ -334,7 +334,7 @@ export function PortfolioAnalytics({ txs, ticks, onSelectAsset, section }: { sec
                         <span className="font-mono-num">{currency === 'IDR' ? formatRupiah(s.amount) : `${num(s.amount, 2)} ${currency}`}</span> {t('pfa.gross')}
                       </span>
                       <span className="flex gap-1.5">
-                        <button type="button" onClick={() => persistDividends([...dividends, { id: `dv-${Date.now().toString(36)}-${s.key.length}`, symbol: s.symbol, exDate: s.exDate, perShare: s.perShare, shares: s.shares, amount: s.amount, currency, source: 'suggested' }])} className="px-2.5 py-1 rounded-lg font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+                        <button type="button" onClick={() => persistDividends([...dividends, { id: `dv-${Date.now().toString(36)}-${s.key.length}`, symbol: s.symbol, exDate: s.exDate, perShare: s.perShare, shares: s.shares, amount: s.amount, currency, source: 'suggested' }])} className="px-2.5 py-1 rounded-lg font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
                           {t('pfa.confirm')}
                         </button>
                         <button type="button" onClick={() => dismiss(s.key)} className="px-2.5 py-1 rounded-lg border font-semibold" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -512,7 +512,7 @@ function DividendForm({ symbols, txs, onAdd }: { symbols: string[]; txs: Portfol
         </p>
       )}
       <div className="sm:col-span-3 flex gap-2">
-        <button type="submit" className="px-3 py-1.5 rounded-lg font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+        <button type="submit" className="px-3 py-1.5 rounded-lg font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
           {t('pfa.saveDiv')}
         </button>
         <button type="button" onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-lg border font-semibold" style={{ borderColor: 'var(--border-subtle)' }}>

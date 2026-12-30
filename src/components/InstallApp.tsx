@@ -20,7 +20,7 @@ function InstallButton({ compact = false }: { compact?: boolean }) {
         promptInstall().catch(() => {});
       }}
       className={`inline-flex items-center gap-1.5 rounded-lg font-semibold border ${compact ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-2 text-sm'}`}
-      style={{ backgroundColor: 'var(--accent-radar)', borderColor: 'var(--accent-radar)', color: '#0B1220' }}
+      style={{ backgroundColor: 'var(--accent-radar)', borderColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
     >
       <Download className="w-4 h-4" /> {t('install.button')}
     </button>

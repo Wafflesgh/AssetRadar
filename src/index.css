@@ -5,47 +5,53 @@
  */
 @import "tailwindcss";
 
-/* Light: cool paper with ink-dark text; accent and gain/loss colours dark enough to read as text */
+/* Light ("Crisp Daylight" from mockup-v2): architectural cool mist with cobalt-blue accent */
 :root,
 [data-theme="light"] {
-  --bg-canvas: #F2F5F9;
+  --bg-canvas: #F1F5FB;
   --bg-surface: #FFFFFF;
-  --bg-surface-subtle: #EEF2F7;
-  --border-subtle: #DCE3EC;
-  --border-strong: #C3CDDA;
-  --text-primary: #0B1424;
-  --text-secondary: #56657C;
-  --accent-radar: #04875F;
-  --accent-radar-soft: rgba(4, 135, 95, 0.11);
-  --color-up: #15803D;
-  --color-up-soft: rgba(21, 128, 61, 0.11);
-  --color-down: #DC2626;
-  --color-down-soft: rgba(220, 38, 38, 0.1);
-  --color-gold: #A16207;
-  --color-gold-soft: rgba(202, 138, 4, 0.13);
-  --shadow-card: 0 1px 2px rgba(11, 20, 36, 0.05), 0 4px 16px -8px rgba(11, 20, 36, 0.08);
+  --bg-surface-subtle: #E8EEF7;
+  --border-subtle: #DAE3F0;
+  --border-strong: #B8C7DD;
+  --text-primary: #0B1324;
+  --text-secondary: #475569;
+  --accent-radar: #0369A1;
+  --accent-radar-text: #0369A1;
+  --accent-radar-soft: rgba(3, 105, 161, 0.11);
+  --on-accent: #FFFFFF;
+  --color-up: #047857;
+  --color-up-soft: rgba(5, 150, 105, 0.12);
+  --color-down: #E11D48;
+  --color-down-soft: rgba(225, 29, 72, 0.11);
+  --color-gold: #B45309;
+  --color-gold-soft: #FEF3C7;
+  --hero-mesh: radial-gradient(120% 140% at 95% 0%, rgba(2, 132, 199, 0.13) 0%, rgba(79, 70, 229, 0.08) 42%, rgba(255, 255, 255, 0) 75%);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 20px -6px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
   color-scheme: light;
 }
 
-/* Dark: deep instrument-panel navy with a phosphor-green radar accent */
+/* Dark ("Obsidian Electric" from mockup-v2): deep slate canvas with sky-cyan accent */
 .dark,
 [data-theme="dark"] {
-  --bg-canvas: #08101E;
-  --bg-surface: #0F192B;
-  --bg-surface-subtle: #16233A;
-  --border-subtle: #1D2A41;
-  --border-strong: #2B3B57;
-  --text-primary: #E8EEF7;
-  --text-secondary: #8A9BB4;
-  --accent-radar: #3DDC97;
-  --accent-radar-soft: rgba(61, 220, 151, 0.13);
-  --color-up: #2BD47D;
-  --color-up-soft: rgba(43, 212, 125, 0.13);
-  --color-down: #FF6B6B;
-  --color-down-soft: rgba(255, 107, 107, 0.13);
-  --color-gold: #F5C451;
-  --color-gold-soft: rgba(245, 196, 81, 0.14);
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  --bg-canvas: #070B14;
+  --bg-surface: #0F172A;
+  --bg-surface-subtle: #162238;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --accent-radar: #38BDF8;
+  --accent-radar-text: #38BDF8;
+  --accent-radar-soft: rgba(56, 189, 248, 0.14);
+  --on-accent: #041322;
+  --color-up: #10B981;
+  --color-up-soft: rgba(16, 185, 129, 0.15);
+  --color-down: #F43F5E;
+  --color-down-soft: rgba(244, 63, 94, 0.15);
+  --color-gold: #FBBF24;
+  --color-gold-soft: rgba(251, 191, 36, 0.14);
+  --hero-mesh: radial-gradient(120% 140% at 95% 0%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.12) 42%, rgba(15, 23, 42, 0) 75%);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -8px rgba(2, 6, 23, 0.55);
   color-scheme: dark;
 }
 
@@ -249,7 +255,7 @@
 }
 
 /* ---- Shared surfaces -------------------------------------------------------------------------- */
-/* Section cards across the app get the theme's depth (a soft lift in light, a top edge in dark) */
+/* Section cards across the app get mockup-v2 bento depth (crisp lift in light, inner highlight + shadow in dark) */
 .rounded-xl.border,
 .rounded-2xl.border,
 .surface-card {
@@ -259,17 +265,44 @@
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
+  border-radius: 1.125rem;
 }
 
 .btn-accent {
   padding: 0.5rem 0.875rem;
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-radar);
+  color: var(--accent-radar-text, var(--accent-radar));
   background-color: var(--accent-radar-soft);
-  border: 1px solid color-mix(in srgb, var(--accent-radar) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-radar) 38%, transparent);
+}
+.btn-accent:hover,
+.btn-accent:focus-visible {
+  background-color: var(--accent-radar);
+  color: var(--on-accent, #0B1220);
+  border-color: var(--accent-radar);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  button,
+  .btn-accent,
+  .chip {
+    transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  button:active:not(:disabled),
+  .btn-accent:active:not(:disabled),
+  .chip:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .rounded-xl.border,
+  .rounded-2xl.border,
+  .surface-card {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
 }
 
 @keyframes skeleton-pulse {
@@ -282,11 +315,12 @@
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
 
-/* Radar hero: concentric range rings fading out from the top-right corner (static, no motion) */
+/* Radar hero: ambient sky-cyan/indigo mesh from mockup-v2 + subtle static range rings */
 .radar-hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  background-image: var(--hero-mesh);
 }
 
 .radar-hero::before {
@@ -300,11 +334,11 @@
   border-radius: 9999px;
   background:
     radial-gradient(circle, var(--accent-radar) 0 3px, transparent 4px),
-    repeating-radial-gradient(circle, transparent 0 3.6rem, color-mix(in srgb, var(--accent-radar) 22%, transparent) 3.6rem calc(3.6rem + 1px)),
-    conic-gradient(from 200deg, transparent 0 82%, color-mix(in srgb, var(--accent-radar) 16%, transparent) 99%, transparent 100%);
+    repeating-radial-gradient(circle, transparent 0 3.6rem, color-mix(in srgb, var(--accent-radar) 20%, transparent) 3.6rem calc(3.6rem + 1px)),
+    conic-gradient(from 200deg, transparent 0 82%, color-mix(in srgb, var(--accent-radar) 14%, transparent) 99%, transparent 100%);
   mask-image: radial-gradient(circle, #000 25%, transparent 70%);
   -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
-  opacity: 0.85;
+  opacity: 0.78;
   pointer-events: none;
 }
 
@@ -317,6 +351,7 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  letter-spacing: -0.02em;
 }
 .section-title::before {
   content: "";
@@ -341,13 +376,12 @@
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 .chip:hover,
 .chip:focus-visible {
   border-color: color-mix(in srgb, var(--accent-radar) 55%, transparent);
   background-color: var(--accent-radar-soft);
-  color: var(--accent-radar);
+  color: var(--accent-radar-text, var(--accent-radar));
 }
 
 /* Small stat tile in the Radar hero */
@@ -378,4 +412,26 @@
 @keyframes globe-pulse {
   from { transform: scale(1); opacity: 0.7; }
   to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Print layout (Annual portfolio report): hide chrome and keep tables crisp */
+@media print {
+  header,
+  aside,
+  nav,
+  footer,
+  .app-header,
+  .bottom-nav,
+  .more-sheet,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
 }

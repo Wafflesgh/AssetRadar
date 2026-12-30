@@ -147,7 +147,7 @@ test('stock story route: a stock by id, or the picker for anything else', () => 
 });
 
 test('portfolio sections and invalid section fallback', () => {
-  for (const tab of ['summary', 'positions', 'concentration', 'journal', 'income']) {
+  for (const tab of ['summary', 'positions', 'concentration', 'journal', 'income', 'annual', 'stress', 'goals']) {
     assert.deepEqual(parseHashRoute(`#/portfolio/${tab}`), { tab: 'portfolio', portfolioTab: tab });
   }
   assert.deepEqual(parseHashRoute('#/portfolio/unknown'), { tab: 'portfolio', portfolioTab: 'summary' });

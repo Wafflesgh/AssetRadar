@@ -2,7 +2,7 @@
 
 <!-- Task file for Codex, written by Claude (lead). -->
 
-**Status:** open
+**Status:** done
 **Written by:** Claude · **Date:** 2026-12-30
 
 ## Goal
@@ -31,5 +31,15 @@
 - Anything in AGENTS.md section 3. No server change. No return projection, no buy/sell wording.
 
 ## Notes from Codex
+- **Files changed:**
+  - New: `src/utils/goals.ts`, `src/utils/goals.test.ts`, `src/components/PortfolioGoals.tsx`
+  - Edited: `src/utils/sync.ts`, `src/utils/sync.test.ts`, `src/utils/storage.ts`, `src/utils/dataExport.ts`, `src/utils/dataExport.test.ts`, `src/utils/router.ts`, `src/utils/router.test.ts`, `src/components/PortfolioView.tsx`, `src/i18n/en.ts`, `src/i18n/id.ts`
+- **What was done:**
+  - Added pure `goals.ts` with savings goal validation & progress (simple arithmetic `(amount - value) / monthsLeft` with 0% growth assumption, handling reached and past-due dates), 4-class target mix validation (must sum to 100%, mapping saved Risk Profile allocations via `targetMixFromRiskProfile`), drift calculation, add-only rebalance arithmetic by asset class (`computeAllocationDrift`, never naming specific assets), and `parseGoalsItems`/`serializeGoalsItems`.
+  - Registered new synced collection `goals` across `sync.ts` (`SYNC_COLLECTIONS`, `COLLECTION_LABELS`), `storage.ts` (`STORAGE_KEYS.GOALS`, `listAdapter`, `getGoalsRaw`, `saveGoals` wrapped in `tracked('goals', ...)`), and `dataExport.ts` (validated export/import round-trip). Added tests in `goals.test.ts`, `sync.test.ts`, and `dataExport.test.ts`.
+  - Added `'goals'` to `PORTFOLIO_TABS` (`#/portfolio/goals`) next to `'annual'` and `'stress'`, with lazy-loaded `PortfolioGoals.tsx` showing goals, target-mix editor, Risk Profile suggestion label, drift + add-only rebalance table, and visible disclaimer.
+  - Added all UI strings (`pft.goals`, `sync.col.goals`, `export.col.goals`, `goals.*`) to `src/i18n/en.ts` and `src/i18n/id.ts`.
+- **Checks:** `npm run lint` PASS · `npm test` PASS · `npm run build` PASS · `node scripts/check-i18n.mjs` PASS (`0 untranslated text(s) found`).
 
 ## Review (Claude)
+Pass (Claude, 2026-12-30). Sync collection added the same way as the others (listAdapter + tracked). Add-only rebalance checked by hand: Rp22.1 jt brings stocks from 100% back to 60%.

@@ -17,7 +17,7 @@ export type RouteTab =
   | 'calendar' | 'macro' | 'crypto' | 'alerts' | 'screener' | 'compare' | 'brief' | 'backtest' | 'analyst' | 'kitchen' | 'sectors' | 'fundArena'
   | 'paper' | 'story' | 'dividends' | 'dca' | 'heatmap';
 
-export const PORTFOLIO_TABS = ['summary', 'positions', 'concentration', 'journal', 'income'] as const;
+export const PORTFOLIO_TABS = ['summary', 'positions', 'concentration', 'journal', 'income', 'annual', 'stress', 'goals'] as const;
 export type PortfolioTab = typeof PORTFOLIO_TABS[number];
 
 export interface ParsedRoute {

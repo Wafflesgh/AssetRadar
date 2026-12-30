@@ -181,7 +181,7 @@ export function AlertEditor({ asset, editing, ticks, onDone }: AlertEditorProps)
       )}
 
       <div className="flex gap-2">
-        <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}>
+        <button type="submit" className="px-4 py-2 rounded-lg text-sm font-semibold" style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}>
           {editing ? t('alerts.ed.save') : t('alerts.ed.create')}
         </button>
         <button type="button" onClick={onDone} className="px-4 py-2 rounded-lg text-sm font-semibold border" style={{ borderColor: 'var(--border-subtle)' }}>

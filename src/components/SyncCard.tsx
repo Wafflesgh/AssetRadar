@@ -110,7 +110,7 @@ export function SyncCard() {
             type="submit"
             disabled={busy || !passphrase}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-50"
-            style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}
+            style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
           >
             <LogIn className="w-4 h-4" /> {busy ? t('sync.loggingIn') : t('sync.login')}
           </button>

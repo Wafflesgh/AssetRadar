@@ -422,7 +422,7 @@ export function AssetIntelligencePanel({
                         {breaking && (
                           <span
                             className="px-1 rounded text-[10px] font-bold"
-                            style={{ backgroundColor: 'var(--accent-radar)', color: '#0B1220' }}
+                            style={{ backgroundColor: 'var(--accent-radar)', color: 'var(--on-accent)' }}
                           >
                             {t('intel.new')}
                           </span>
