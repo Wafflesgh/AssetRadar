@@ -226,3 +226,46 @@ Summary: 11 OK, 2 WARN, 1 FAIL
 2. **Upstream `BIS statistics API` returned HTTP `503`:** Transient upstream outage during `status-check.mjs` (21/22 sources reachable).
 3. **Background scan caches still warming up:** The first tick spent its time budget running all daily jobs (`forward`, `analyst`, `fundArena`, `brief`); `idxTrace`, `scanIdx`, `scanUs`, `screener`, `calendar`, and `staples` reported `"no time left"` and will populate over the next hourly ticks.
 4. **Optional keys not set:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (absent in `.env`), `GEMINI_API_KEY` (intentionally omitted), and Cloud Run env var `APP_URL` (set only as GitHub Actions repo secret).
+
+---
+
+## 4. Follow-up Update — Firestore Security Rules & Redeploy (2026-12-30, commit `bce0df8`)
+
+### 4.1 Firestore Security Rules (`(default)` database)
+- Enabled `firebaserules.googleapis.com` on `video-studio-516307`:
+  ```bash
+  gcloud services enable firebaserules.googleapis.com --project=video-studio-516307 --quiet
+  ```
+- **Rules before:** None deployed (`GET https://firebaserules.googleapis.com/v1/projects/video-studio-516307/releases/cloud.firestore` returned HTTP `404 NOT_FOUND`; `GET .../releases` returned `{}`).
+- **Action taken:** Created ruleset `projects/video-studio-516307/rulesets/5e7647fc-479a-4af2-8065-bd34d79a34f0` and released it to `projects/video-studio-516307/releases/cloud.firestore` via Firebase Rules REST API (no other Firestore changes).
+- **Rules after (verified by read-back):**
+  ```firestore
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+  }
+  ```
+
+### 4.2 Redeploy Cloud Run (`bce0df8`)
+- Redeployed `assetradar` from current `main` (`bce0df8 Count Firestore as the database in diagnostics; steady a timing test`) with the exact same flags, env vars (`FIRESTORE_PROJECT=video-studio-516307,VAPID_SUBJECT=<hidden>`), and 7 Secret Manager bindings as `assetradar-00002-bcw`.
+- **Result:** Build & deploy succeeded in 2m04s → revision **`assetradar-00003-w9b`** serving 100% traffic at `https://assetradar-723223152324.asia-southeast1.run.app`.
+
+### 4.3 Verification Results
+- **`GET /api/health`:**
+  ```json
+  {"ok":true,"host":"cloudRun","serverless":true,"uptimeSec":18}
+  ```
+- **`GET /api/sync/status`:**
+  ```json
+  {"enabled":true,"passphraseConfigured":true,"database":"firestore","loggedIn":false,"serverTime":1798638683794}
+  ```
+- **`GET /api/diagnostics` (`setup[]` items):**
+  - `database`: `configured: true` (`["FIRESTORE_PROJECT"]`)
+  - `sync`: `configured: true` (`["SYNC_PASSPHRASE"]`)
+  - `push`: `configured: true` (`["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"]`)
+  - Also `configured: true`: `cron`, `finnhub`, `bps`
+  - `configured: false`: `telegram`, `gemini`, `appUrl`
