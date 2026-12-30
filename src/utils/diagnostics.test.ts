@@ -31,6 +31,9 @@ test('setup status reports what is configured without exposing values', () => {
   assert.equal(by.cron, true);
   assert.equal(by.push, false);
   assert.ok(!JSON.stringify(s).includes('Zq9-value-must-not-leak'));
+  const fs = Object.fromEntries(setupStatus({ FIRESTORE_PROJECT: 'video-studio-516307', SYNC_PASSPHRASE: 'long-enough-phrase' }).map((x) => [x.id, x.configured]));
+  assert.equal(fs.database, true); // Firestore counts as the database
+  assert.equal(fs.sync, true);
   assert.equal(setupStatus({ GEMINI_API_KEY: 'MY_GEMINI_API_KEY' }).find((x) => x.id === 'gemini')?.configured, false);
 });
 
