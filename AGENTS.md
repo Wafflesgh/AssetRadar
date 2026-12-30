@@ -16,8 +16,13 @@ the owner in simple Indonesian.
    `npm run lint` · `npm test` · `npm run build` · `node scripts/check-i18n.mjs` (must be 0).
 3. Fill "Notes from Codex" in the task file: files changed, what you did, the check results
    (pass/fail with the error), anything you could not do or check.
-4. Stop. Tell the owner (in Indonesian): "Selesai, silakan minta Claude untuk review."
-5. If the task file has a "Review" section with fixes, do only those fixes, then repeat steps 2–4.
+4. Update the project records in `docs/project/` (see its `README.md`): a `CHANGELOG.md` entry for
+   every change, `INCIDENT_LOG.md` for every error you hit or fixed, `DEPLOYMENT_LOG.md` for every
+   deploy, a **new** data-flow diagram version when the data flow changes (old versions stay), and
+   BRD/PRD/other documents the change affects. Time stamps: `YYYY-MM-DD HH:MM:SS WIB`. These files are
+   always allowed, even when the task's file list does not name them.
+5. Stop. Tell the owner (in Indonesian): "Selesai, silakan minta Claude untuk review."
+6. If the task file has a "Review" section with fixes, do only those fixes, then repeat steps 2–5.
 
 ## 3. Never do (stop and ask the owner instead)
 - `git commit`, `git push`, `git reset`, `git checkout -- …`, `git stash`, rebase, branch switching,

@@ -17,6 +17,7 @@ What the owner wants, in one or two sentences.
 ## Done when
 - [ ] `npm run lint`, `npm test`, `npm run build` pass; `node scripts/check-i18n.mjs` = 0
 - [ ] New UI text in `en.ts` and `id.ts`
+- [ ] `docs/project/` updated (CHANGELOG entry; INCIDENT_LOG for errors; new data-flow version if the flow changed)
 - [ ] ...
 
 ## Do not

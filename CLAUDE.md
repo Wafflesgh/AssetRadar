@@ -21,6 +21,8 @@ Env (`.env`, lihat `.env.example`): `GEMINI_API_KEY` (opsional; tanpa ini sentim
 
 Setelah setiap perubahan: `npm run lint && npm test && npm run build` harus lulus (dan `check-i18n` = 0).
 
+**Dokumentasi wajib (permintaan pemilik 30 Des 2026)** — semua agen (Claude, Codex, Antigravity): setiap perubahan, fix, deploy atau error **langsung** dicatat di `docs/project/` (indeks: `docs/project/README.md`): `CHANGELOG.md` (tiap perubahan), `INCIDENT_LOG.md` (tiap error: kapan, apa, di mana, penyebab, perbaikan, commit), `DEPLOYMENT_LOG.md` (tiap deploy + error saat deploy), `diagrams/` (aliran data **berversi**: gambar lama tidak dihapus, perubahan besar = file versi baru), dan BRD/PRD/dokumen lain yang terdampak. Waktu selalu `YYYY-MM-DD HH:MM:SS WIB`. Commit tidak dianggap selesai sebelum catatannya ikut.
+
 **"status check"** (pemilik mengetik ini): jalankan skill `.claude/skills/status-check` → `node scripts/status-check.mjs` (laporan kesehatan aplikasi live: server, jaringan/sumber data, kesegaran data, tugas otomatis, fitur opsional), lalu ringkas dalam Bahasa Indonesia sederhana.
 
 ## Arsitektur
