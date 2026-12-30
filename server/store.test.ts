@@ -1,9 +1,9 @@
 /**
- * store.test.ts — Tests for packed values, the memory fallback and Supabase key pagination.
+ * store.test.ts — Tests for packed values, the memory fallback, Supabase key pagination and the Firestore store.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createStore, getPacked, pack, setPacked, unpack } from './store.ts';
+import { createStore, FIRESTORE_CHUNK_CHARS, getPacked, pack, setPacked, unpack } from './store.ts';
 
 test('pack and unpack round-trip; plain values pass through', () => {
   const value = { a: [1, 2, 3], b: 'teks', c: null };
@@ -55,4 +55,58 @@ test('Supabase keys returns an empty list after one request', async (t) => {
   const store = createStore({ SUPABASE_URL: 'https://store.example', SUPABASE_SECRET_KEY: 'test-only-placeholder' });
   assert.deepEqual(await store.keys('missing:'), []);
   assert.equal(requests, 1);
+});
+
+test('Firestore store: round-trip, chunked large values, prefix keys and remove', async (t) => {
+  const docs = new Map<string, unknown>();
+  let tokenCalls = 0;
+  t.mock.method(globalThis, 'fetch', async (input: string, init: RequestInit = {}) => {
+    const url = String(input);
+    if (url.includes('metadata.google.internal')) {
+      tokenCalls++;
+      return new Response(JSON.stringify({ access_token: 'tok', expires_in: 3600 }));
+    }
+    assert.equal((init.headers as Record<string, string>).Authorization, 'Bearer tok');
+    if (url.endsWith(':runQuery')) {
+      const q = JSON.parse(String(init.body)).structuredQuery;
+      const [lo, hi] = q.where.compositeFilter.filters.map((f: { fieldFilter: { value: { stringValue: string } } }) => f.fieldFilter.value.stringValue);
+      const rows = [...docs.entries()]
+        .filter(([p]) => p.startsWith('kv/'))
+        .map(([, d]) => (d as { fields: { k: { stringValue: string } } }).fields.k.stringValue)
+        .filter((k) => k >= lo && k < hi)
+        .sort()
+        .map((k) => ({ document: { fields: { k: { stringValue: k } } } }));
+      return new Response(JSON.stringify(rows.length ? rows : [{ readTime: 'x' }]));
+    }
+    const path = decodeURIComponent(url.split('/documents/')[1]);
+    if (init.method === 'PATCH') {
+      docs.set(path, JSON.parse(String(init.body)));
+      return new Response('{}');
+    }
+    if (init.method === 'DELETE') {
+      docs.delete(path);
+      return new Response('{}');
+    }
+    const doc = docs.get(path);
+    return doc ? new Response(JSON.stringify(doc)) : new Response('{}', { status: 404 });
+  });
+  const store = createStore({ FIRESTORE_PROJECT: 'video-studio-516307' });
+  assert.equal(store.provider, 'firestore');
+  assert.equal(store.persistent, true);
+  await store.set('snap:2026-12-30', { a: 1 });
+  await store.set('idxtrace:BBCA/x', [1, 2]);
+  const big = 'é'.repeat(FIRESTORE_CHUNK_CHARS * 2 + 5);
+  await store.set('staples:data', { big });
+  assert.deepEqual(await store.get('snap:2026-12-30'), { a: 1 });
+  assert.deepEqual(await store.get('idxtrace:BBCA/x'), [1, 2]);
+  assert.equal(((await store.get('staples:data')) as { big: string }).big, big);
+  assert.equal([...docs.keys()].filter((p) => p.startsWith('kvc/')).length, 2);
+  assert.equal(await store.get('missing'), null);
+  assert.deepEqual(await store.keys('snap:'), ['snap:2026-12-30']);
+  assert.deepEqual(await store.keys('idxtrace:'), ['idxtrace:BBCA/x']);
+  await store.remove('staples:data');
+  assert.equal(await store.get('staples:data'), null);
+  assert.equal(docs.size, 2);
+  assert.equal(tokenCalls, 1);
+  assert.equal(createStore({ FIRESTORE_PROJECT: 'Bad Id!' }).provider, 'memory');
 });

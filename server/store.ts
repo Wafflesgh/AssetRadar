@@ -2,14 +2,15 @@
  * store.ts — Server-side key/value storage for data that must survive Cloud Run restarts:
  * synced user data, the server AI forward-test log, alerts state, push subscriptions and daily
  * morning briefs. Uses Supabase (Postgres via its REST API, one table `assetradar_kv`) when
- * SUPABASE_URL and SUPABASE_SECRET_KEY (or the legacy SUPABASE_SERVICE_ROLE_KEY) are set; otherwise an in-memory map that is lost
+ * SUPABASE_URL and SUPABASE_SECRET_KEY (or the legacy SUPABASE_SERVICE_ROLE_KEY) are set, Google Firestore when
+ * FIRESTORE_PROJECT is set (Cloud Run service account, no key); otherwise an in-memory map that is lost
  * on restart. The key never leaves the server and is never logged.
  */
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { supabaseHeaders, supabaseKey } from '../src/utils/hosting.ts';
 
 export interface KvStore {
-  provider: 'supabase' | 'memory';
+  provider: 'supabase' | 'firestore' | 'memory';
   /** False for the in-memory fallback (data is lost when the server restarts or sleeps). */
   persistent: boolean;
   get<T = unknown>(key: string): Promise<T | null>;
@@ -107,11 +108,117 @@ class SupabaseStore implements KvStore {
   }
 }
 
-/** Supabase when configured, otherwise memory. */
+/** Firestore keeps a value in one string field; a document holds at most 1 MiB, so long values are split. */
+export const FIRESTORE_CHUNK_CHARS = 300_000; // ≤ 900 KB even if every char takes 3 UTF-8 bytes
+const METADATA = 'http://metadata.google.internal/computeMetadata/v1';
+
+/**
+ * Firestore (Native mode, `(default)` database) through its REST API, signed in as the Cloud Run
+ * service account from the metadata server: no package and no key file. Collection `kv` holds
+ * {k: key, v: JSON, n: chunk count}; values over one chunk go to `kvc/<id>~<i>`.
+ * Only works on Google Cloud (Cloud Run); locally the metadata server is missing.
+ */
+class FirestoreStore implements KvStore {
+  provider = 'firestore' as const;
+  persistent = true;
+  private project: string;
+  private token: { value: string; until: number } | null = null;
+
+  constructor(project: string) {
+    this.project = project;
+  }
+
+  private get docs(): string {
+    return `https://firestore.googleapis.com/v1/projects/${this.project}/databases/(default)/documents`;
+  }
+
+  private async auth(): Promise<string> {
+    if (this.token && this.token.until > Date.now()) return this.token.value;
+    const res = await fetch(`${METADATA}/instance/service-accounts/default/token`, { headers: { 'Metadata-Flavor': 'Google' } });
+    if (!res.ok) throw new Error(`Database token HTTP ${res.status}`);
+    const body = (await res.json()) as { access_token: string; expires_in: number };
+    this.token = { value: body.access_token, until: Date.now() + (body.expires_in - 60) * 1000 };
+    return this.token.value;
+  }
+
+  private async call(url: string, init: RequestInit = {}, allow404 = false): Promise<Response | null> {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15_000);
+    try {
+      const headers = { Authorization: `Bearer ${await this.auth()}`, 'Content-Type': 'application/json' };
+      const res = await fetch(url, { ...init, headers, signal: ctrl.signal });
+      if (allow404 && res.status === 404) return null;
+      if (!res.ok) throw new Error(`Database HTTP ${res.status}`);
+      return res;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /** Document id: the key with every reserved character (/, %, …) escaped, so prefixes still match. */
+  private url(collection: string, id: string): string {
+    return `${this.docs}/${collection}/${encodeURIComponent(encodeURIComponent(id))}`;
+  }
+
+  private async readDoc(key: string): Promise<{ v: string; n: number } | null> {
+    const res = await this.call(this.url('kv', key), {}, true);
+    if (!res) return null;
+    const f = ((await res.json()) as { fields?: Record<string, { stringValue?: string; integerValue?: string }> }).fields ?? {};
+    return { v: f.v?.stringValue ?? '', n: Number(f.n?.integerValue ?? 0) };
+  }
+
+  async get<T>(key: string): Promise<T | null> {
+    const doc = await this.readDoc(key);
+    if (!doc) return null;
+    let json = doc.v;
+    for (let i = 0; i < doc.n; i++) {
+      const res = await this.call(this.url('kvc', `${key}~${i}`), {}, true);
+      if (!res) return null; // a half-written value counts as missing
+      json += ((await res.json()) as { fields?: { v?: { stringValue?: string } } }).fields?.v?.stringValue ?? '';
+    }
+    return json ? (JSON.parse(json) as T) : null;
+  }
+
+  async set(key: string, value: unknown): Promise<void> {
+    const json = JSON.stringify(value) ?? 'null';
+    const parts: string[] = [];
+    for (let i = FIRESTORE_CHUNK_CHARS; i < json.length; i += FIRESTORE_CHUNK_CHARS) parts.push(json.slice(i, i + FIRESTORE_CHUNK_CHARS));
+    // Chunks first, then the main document: a reader never sees a count that points at missing chunks
+    for (let i = 0; i < parts.length; i++) {
+      await this.call(this.url('kvc', `${key}~${i}`), { method: 'PATCH', body: JSON.stringify({ fields: { v: { stringValue: parts[i] } } }) });
+    }
+    const fields = { k: { stringValue: key }, v: { stringValue: json.slice(0, FIRESTORE_CHUNK_CHARS) }, n: { integerValue: String(parts.length) } };
+    await this.call(this.url('kv', key), { method: 'PATCH', body: JSON.stringify({ fields }) });
+  }
+
+  async keys(prefix: string): Promise<string[]> {
+    const range = (op: string, s: string) => ({ fieldFilter: { field: { fieldPath: 'k' }, op, value: { stringValue: s } } });
+    const structuredQuery = {
+      from: [{ collectionId: 'kv' }],
+      select: { fields: [{ fieldPath: 'k' }] },
+      where: { compositeFilter: { op: 'AND', filters: [range('GREATER_THAN_OR_EQUAL', prefix), range('LESS_THAN', `${prefix}\uffff`)] } },
+      orderBy: [{ field: { fieldPath: 'k' } }],
+    };
+    const res = await this.call(`${this.docs}:runQuery`, { method: 'POST', body: JSON.stringify({ structuredQuery }) });
+    const rows = (await res!.json()) as Array<{ document?: { fields?: { k?: { stringValue?: string } } } }>;
+    return rows.map((r) => r.document?.fields?.k?.stringValue).filter((k): k is string => typeof k === 'string');
+  }
+
+  async remove(key: string): Promise<void> {
+    const doc = await this.readDoc(key);
+    if (!doc) return;
+    await this.call(this.url('kv', key), { method: 'DELETE' });
+    for (let i = 0; i < doc.n; i++) await this.call(this.url('kvc', `${key}~${i}`), { method: 'DELETE' }, true);
+  }
+}
+
+/** Supabase when configured, then Firestore when FIRESTORE_PROJECT is set (Cloud Run), otherwise memory. */
 export function createStore(env: NodeJS.ProcessEnv = process.env): KvStore {
   const url = env.SUPABASE_URL?.trim();
   const key = supabaseKey(env);
   if (url && key && /^https:\/\//.test(url)) return new SupabaseStore(url, key);
+  const project = env.FIRESTORE_PROJECT?.trim();
+  if (project && /^[a-z][a-z0-9-]{4,29}$/.test(project)) return new FirestoreStore(project);
   return new MemoryStore();
 }
 
