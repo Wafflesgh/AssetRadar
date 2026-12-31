@@ -11,6 +11,7 @@ Catatan seluruh perubahan proyek dari awal hingga sekarang (terbaru di atas), di
 
 | Waktu (WIB) | Commit | Perubahan | Area / File | Oleh |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-30 23:44:33 WIB | `640db6c` | **Deploy Cloud Run revisi `assetradar-00004-zqv`** (live 100%, membawa fitur B1–B6, desain D1 `62145d5`, dan dokumentasi proyek `640db6c`; durasi 134 dtk, terverifikasi). | Cloud Run `assetradar`, `docs/project/DEPLOYMENT_LOG.md` | Antigravity |
 | 2026-12-30 23:06:21 WIB | `62145d5` | Fitur besar B1–B6 + desain D1 (dibuat Antigravity, direview Claude): tab Laporan tahunan, Uji krisis, Target & alokasi; Reaksi laporan keuangan di Cerita Saham; "Saham saya saja" di Kalender; impor file broker CSV/XLSX; warna & kartu baru. Perbaikan review: angka Indonesia "1.500" = 1500 di impor broker; aksen mode terang digelapkan + token `--on-accent` agar teks terbaca (AA); catatan tanggal SEC di panel reaksi laporan. **Belum di-deploy.** | `src/utils/{annualReport,stressTest,earningsReaction,personalCalendar,goals,brokerImport}.ts`, `src/components/Portfolio*.tsx`, `BrokerImportDialog.tsx`, `StockStoryView.tsx`, `IdxCalendarView.tsx`, `src/utils/sync.ts`, `storage.ts`, `dataExport.ts`, `router.ts`, `src/index.css`, `index.html`, i18n | Antigravity / Claude |
 | 2026-12-30 22:15:40 WIB | `60e50d5` | Mewajibkan setiap perubahan, deploy, dan error dicatat di `docs/project/`. | `CLAUDE.md`, `AGENTS.md` | Pemilik / Claude |
 | 2026-12-30 21:48:06 WIB | `8ab6bb5` | Menambahkan file tugas untuk fitur besar B1–B6 dan desain tahap 1 (D1). | `docs/tasks/2026-12-30-*` | Claude |
@@ -79,3 +80,4 @@ Catatan seluruh perubahan proyek dari awal hingga sekarang (terbaru di atas), di
 | :--- | :--- | :--- |
 | 2026-12-30 23:05:00 WIB | Pembuatan `CHANGELOG.md` dari seluruh 173 commit `git log` (konversi UTC+7 WIB) + catatan antrean lokal B1–B6 & D1. | Antigravity (executor) |
 | 2026-12-30 23:40:39 WIB | Review Claude: koreksi baris 119eb04, 521faad, bce0df8 (file & perilaku yang salah), hapus catatan "belum di-commit", tambah 62145d5. | Claude |
+| 2026-12-30 23:52:02 WIB | Menambahkan satu baris catatan deploy Cloud Run revisi `assetradar-00004-zqv` (commit `640db6c`). | Antigravity (executor) |

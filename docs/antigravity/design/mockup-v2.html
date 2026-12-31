@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AssetRadar v2 — Modern Interactive Design Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       AssetRadar v2 — "Kinetic Pulse" Modern Interactive Design System
+       Fonts: Plus Jakarta Sans (geometric modern UI) + JetBrains Mono (tabular data)
+       No serif fonts. Bold dark & light tokens, subtle glass, tactile motion.
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-canvas: #070B14;
+      --bg-card: #0F172A;
+      --bg-card-hover: #131E35;
+      --bg-subtle: #162238;
+      --bg-glass: rgba(15, 23, 42, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #38BDF8;
+      --accent-2: #6366F1;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --on-accent: #041322;
+      --up: #10B981;
+      --up-soft: rgba(16, 185, 129, 0.15);
+      --up-flash: rgba(16, 185, 129, 0.34);
+      --down: #F43F5E;
+      --down-soft: rgba(244, 63, 94, 0.15);
+      --down-flash: rgba(244, 63, 94, 0.34);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.42);
+      --hero-mesh: radial-gradient(120% 140% at 95% 0%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.12) 42%, rgba(15, 23, 42, 0) 75%);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 8px 24px -8px rgba(2, 6, 23, 0.55);
+      --shadow-float: 0 20px 50px -12px rgba(2, 6, 23, 0.8);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F1F5FB;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F8FAFF;
+      --bg-subtle: #E8EEF7;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --border-subtle: #DAE3F0;
+      --border-strong: #B8C7DD;
+      --border-glow: rgba(2, 132, 199, 0.42);
+      --text-primary: #0B1324;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #0284C7;
+      --accent-2: #4F46E5;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --on-accent: #FFFFFF;
+      --up: #059669;
+      --up-soft: rgba(5, 150, 105, 0.12);
+      --up-flash: rgba(16, 185, 129, 0.28);
+      --down: #E11D48;
+      --down-soft: rgba(225, 29, 72, 0.11);
+      --down-flash: rgba(244, 63, 94, 0.25);
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --warn-border: #F59E0B;
+      --hero-mesh: radial-gradient(120% 140% at 95% 0%, rgba(2, 132, 199, 0.13) 0%, rgba(79, 70, 229, 0.08) 42%, rgba(255, 255, 255, 0) 75%);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-card: 0 4px 20px -6px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 24px 54px -12px rgba(15, 23, 42, 0.22);
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: clip;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       Top Prototype Switcher Bar (Mockup Controls)
+       ========================================================================== */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #F1F5F9;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .proto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.18));
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .proto-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .proto-group {
+      display: inline-flex;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      gap: 2px;
+    }
+
+    .proto-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #CBD5E1;
+      min-height: 29px;
+    }
+
+    .proto-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+    .proto-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #38BDF8, #6366F1);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+
+    /* ==========================================================================
+       Phone 375px Preview Frame vs Desktop 1440px Shell
+       ========================================================================== */
+    body[data-viewport="phone"] {
+      background: #030712;
+    }
+
+    body[data-viewport="phone"] .stage-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 10px 44px;
+    }
+
+    body[data-viewport="phone"] .app-shell {
+      width: 375px;
+      max-width: 375px;
+      min-height: 790px;
+      background: var(--bg-canvas);
+      border-radius: 38px;
+      border: 8px solid #1E293B;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+      overflow-x: clip;
+      position: relative;
+      display: block;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr);
+      min-height: calc(100vh - 48px);
+      background: var(--bg-canvas);
+    }
+
+    /* Modern Sidebar */
+    .sidebar {
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 48px;
+      height: calc(100vh - 48px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 16px 10px 6px;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+
+    .nav-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .live-health-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    /* Sticky Frosted Topbar */
+    .topbar {
+      position: sticky;
+      top: 48px;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 28px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    body[data-viewport="phone"] .topbar {
+      top: 0;
+    }
+
+    .cmd-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      width: 100%;
+      max-width: 390px;
+      min-height: 42px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .cmd-trigger:hover {
+      border-color: var(--border-glow);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .icon-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--up);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2s infinite;
+      display: inline-block;
+    }
+
+    .pulse-dot.paused {
+      background: var(--warn);
+      animation: none;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Workspace & Screen Transitions */
+    .workspace {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 28px 44px;
+      flex: 1;
+    }
+
+    .screen {
+      display: none;
+      animation: screenIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Calm Education & Sample Notice */
+    .disclaimer-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 15px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-glow);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sample-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    /* Typography Hierarchy (Pure Modern Geometric Sans + Mono) */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .h1-modern {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      max-width: 66ch;
+    }
+
+    /* Bento Grid & Interactive Cards */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8  { grid-column: span 8; }
+    .col-7  { grid-column: span 7; }
+    .col-6  { grid-column: span 6; }
+    .col-5  { grid-column: span 5; }
+    .col-4  { grid-column: span 4; }
+    .col-3  { grid-column: span 3; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--card-highlight), var(--shadow-card);
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .card.hero-glow {
+      background-image: var(--hero-mesh);
+    }
+
+    .card.interactive {
+      cursor: pointer;
+    }
+
+    .card.interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      background-color: var(--bg-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Strong Price Hierarchy & Live Flash Animations */
+    .hero-price {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      border-radius: 8px;
+      padding: 2px 6px;
+      margin-left: -6px;
+      display: inline-block;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .delta-pill.up   { background: var(--up-soft); color: var(--up); }
+    .delta-pill.down { background: var(--down-soft); color: var(--down); }
+    .delta-pill.flat { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    @keyframes flashUp {
+      0%   { background-color: var(--up-flash); }
+      100% { background-color: transparent; }
+    }
+
+    @keyframes flashDown {
+      0%   { background-color: var(--down-flash); }
+      100% { background-color: transparent; }
+    }
+
+    .flash-up   { animation: flashUp 850ms ease-out; }
+    .flash-down { animation: flashDown 850ms ease-out; }
+
+    /* Animated Sparklines */
+    .spark-path {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawSpark 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes drawSpark {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Segmented Controls / Filter Pills */
+    .seg-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .seg-btn:hover { color: var(--text-primary); }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    /* Quick Watchlist Ticker Strip */
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .watch-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--card-highlight), var(--shadow-card);
+    }
+
+    .watch-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    /* Interactive Market Table */
+    .market-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: 8px;
+    }
+
+    .m-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 2fr) 0.9fr 112px 1.3fr 112px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .m-row.head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 6px 10px 10px;
+      border-radius: 0;
+    }
+
+    .m-row.item:hover {
+      background: var(--bg-subtle);
+      transform: translateX(2px);
+    }
+
+    .sym-pill {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: right;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    /* Unavailable + Retry Banner */
+    .unavail-box {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .retry-action {
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Expandable Accordion Details */
+    .expand-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-secondary);
+      animation: screenIn 180ms ease;
+    }
+
+    .expanded .expand-body {
+      display: block;
+    }
+
+    .chev {
+      transition: transform 180ms ease;
+      display: inline-block;
+    }
+
+    .expanded .chev {
+      transform: rotate(180deg);
+    }
+
+    /* Interactive Chart Area */
+    .chart-stage {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .ohlc-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .candle-hit {
+      cursor: crosshair;
+      transition: opacity 120ms ease;
+    }
+
+    .candle-hit:hover {
+      opacity: 0.82;
+    }
+
+    .tv-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .tv-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .tv-link:hover { text-decoration: underline; }
+
+    /* Neutral 5-Segment Sentiment Track */
+    .sent-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin: 10px 0 6px;
+    }
+
+    .sent-seg {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+    }
+
+    .sent-seg.on-bull {
+      background: linear-gradient(90deg, var(--accent), var(--up));
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Kitchen Basket Stepper */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 3px 6px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Command Palette Modal (Ctrl+K) */
+    .cmd-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 24px;
+    }
+
+    .cmd-backdrop.open { display: flex; }
+
+    .cmd-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      animation: screenIn 160ms ease;
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cmd-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .cmd-results {
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Mandatory Footer */
+    .app-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      padding: 16px 28px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Swipeable Phone Bottom Navigation */
+    .mobile-dock-wrap { display: none; }
+
+    /* ==========================================================================
+       Responsive 375px Rules (Real Mobile & Phone Preview Mode)
+       ========================================================================== */
+    @media (max-width: 880px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar, .hide-mobile { display: none !important; }
+      .topbar { padding: 10px 14px; top: 48px; }
+      .workspace { padding: 14px 14px 104px; }
+      .h1-modern { font-size: 22px; }
+      .hero-price { font-size: 27px; }
+      .col-8, .col-7, .col-6, .col-5, .col-4, .col-3 { grid-column: span 12; }
+      .watch-grid { grid-template-columns: 1fr 1fr; }
+      .m-row.head, .m-row .c-group, .m-row .c-spark { display: none; }
+      .m-row { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 6px; }
+      .app-footer { padding: 14px 14px 100px; }
+      .mobile-dock-wrap {
+        display: block;
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        z-index: 90;
+      }
+    }
+
+    body[data-viewport="phone"] .sidebar,
+    body[data-viewport="phone"] .hide-mobile { display: none !important; }
+    body[data-viewport="phone"] .topbar { padding: 10px 14px; }
+    body[data-viewport="phone"] .workspace { padding: 14px 14px 100px; }
+    body[data-viewport="phone"] .h1-modern { font-size: 22px; }
+    body[data-viewport="phone"] .hero-price { font-size: 26px; }
+    body[data-viewport="phone"] .col-8,
+    body[data-viewport="phone"] .col-7,
+    body[data-viewport="phone"] .col-6,
+    body[data-viewport="phone"] .col-5,
+    body[data-viewport="phone"] .col-4,
+    body[data-viewport="phone"] .col-3 { grid-column: span 12; }
+    body[data-viewport="phone"] .watch-grid { grid-template-columns: 1fr 1fr; }
+    body[data-viewport="phone"] .m-row.head,
+    body[data-viewport="phone"] .m-row .c-group,
+    body[data-viewport="phone"] .m-row .c-spark { display: none; }
+    body[data-viewport="phone"] .m-row { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 6px; }
+    body[data-viewport="phone"] .app-footer { padding: 14px 14px 96px; }
+    body[data-viewport="phone"] .mobile-dock-wrap {
+      display: block;
+      position: sticky;
+      bottom: 10px;
+      padding: 0 10px;
+      z-index: 90;
+    }
+
+    .mobile-dock {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 5px;
+      box-shadow: var(--shadow-float);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .dock-slider {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 5);
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-glow);
+      transition: transform 240ms cubic-bezier(0.2, 0.85, 0.25, 1);
+      pointer-events: none;
+    }
+
+    .dock-btn {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 48px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-radius: 14px;
+    }
+
+    .dock-btn[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Strictly Respect prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .spark-path { stroke-dasharray: none; stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body data-viewport="desktop">
+
+  <!-- ========================================================================
+       PROTOTYPE BAR (v2 Interactive Switchers)
+       ======================================================================== -->
+  <div class="proto-bar" role="region" aria-label="Mockup v2 controls">
+    <div class="proto-badge">
+      <span class="pulse-dot" id="protoPulse" aria-hidden="true"></span>
+      <span data-i18n="proto.badge">MOCKUP V2 MODERN · SIMULASI INTERAKTIF (ANGKA SAMPLE)</span>
+    </div>
+
+    <div class="proto-controls">
+      <div class="proto-group" role="group" aria-label="Layar">
+        <button type="button" class="proto-btn" data-go="radar" aria-pressed="true">1. Radar</button>
+        <button type="button" class="proto-btn" data-go="detail" aria-pressed="false">2. Detail</button>
+        <button type="button" class="proto-btn" data-go="kitchen" aria-pressed="false">3. Dapur</button>
+        <button type="button" class="proto-btn" data-go="portfolio" aria-pressed="false">4. Portofolio</button>
+        <button type="button" class="proto-btn" data-go="terminal" aria-pressed="false">5. Terminal</button>
+      </div>
+
+      <div class="proto-group" role="group" aria-label="Simulasi harga">
+        <button type="button" class="proto-btn" id="btnSimToggle" aria-pressed="true">⚡ Tick Sample: ON</button>
+      </div>
+
+      <div class="proto-group" role="group" aria-label="Ukuran layar">
+        <button type="button" class="proto-btn" id="vpDesktop" aria-pressed="true">PC 1440px</button>
+        <button type="button" class="proto-btn" id="vpPhone" aria-pressed="false">HP 375px</button>
+      </div>
+
+      <div class="proto-group" role="group" aria-label="Tema dan Bahasa">
+        <button type="button" class="proto-btn" id="btnTheme" aria-pressed="true">☾ Dark / ☀ Light</button>
+        <button type="button" class="proto-btn" id="btnLang" aria-pressed="true">ID / EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN APP SHELL
+       ======================================================================== -->
+  <div class="stage-wrap">
+    <div class="app-shell" id="swipeSurface">
+
+      <!-- DESKTOP SIDEBAR -->
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <div>
+          <div class="brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3.5" />
+                <path d="M12 12 18.5 5.5" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">AssetRadar</div>
+              <div class="brand-tag" data-i18n="brand.tag">Market &amp; Real Economy Pulse</div>
+            </div>
+          </div>
+
+          <div class="nav-label" data-i18n="nav.spaces">Menu Utama</div>
+          <nav class="nav-list" aria-label="Ruang aplikasi">
+            <button type="button" class="nav-btn" data-nav="radar" aria-current="page">
+              <span class="nav-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                <span data-i18n="nav.radar">Radar Hari Ini</span>
+              </span>
+              <span class="nav-pill">163</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="detail">
+              <span class="nav-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>
+                <span data-i18n="nav.detail">Detail &amp; Riset</span>
+              </span>
+              <span class="nav-pill">962</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="kitchen">
+              <span class="nav-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span data-i18n="nav.kitchen">Radar Dapur &amp; Makro</span>
+              </span>
+              <span class="nav-pill">21</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="portfolio">
+              <span class="nav-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
+                <span data-i18n="nav.portfolio">Portofolio &amp; Jurnal</span>
+              </span>
+              <span class="nav-pill">4</span>
+            </button>
+
+            <button type="button" class="nav-btn" data-nav="terminal">
+              <span class="nav-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span>Terminal Mode</span>
+              </span>
+              <span class="nav-pill">&gt;_</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="live-health-card">
+          <div style="display: flex; align-items: center; gap: 7px; font-weight: 700;">
+            <span class="pulse-dot" id="sidePulse" aria-hidden="true"></span>
+            <span data-i18n="health.title">Streaming Sample Aktif</span>
+          </div>
+          <div class="meta" style="margin-top: 4px;" data-i18n="health.sub">Tekan Ctrl+K untuk cari cepat aset atau halaman.</div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT COLUMN -->
+      <div style="display: flex; flex-direction: column; min-width: 0;">
+
+        <!-- FROSTED GLASS TOPBAR -->
+        <header class="topbar">
+          <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Cari cepat aset atau buka perintah (Ctrl+K)">
+            <span style="display: flex; align-items: center; gap: 8px; truncate;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span data-i18n="cmd.trigger">Cari BBCA, BTC, Emas, Cabai...</span>
+            </span>
+            <span class="kbd hide-mobile">Ctrl K</span>
+          </button>
+
+          <div class="top-actions">
+            <button type="button" class="icon-pill" id="appLangBtn" aria-label="Ganti bahasa EN/ID">
+              <span class="mono" id="langBadge">ID</span>
+            </button>
+            <button type="button" class="icon-pill" id="appThemeBtn" aria-label="Ganti mode gelap atau terang">
+              <span id="themeGlyph" aria-hidden="true">☾</span>
+              <span class="hide-mobile" id="themeLabel">Dark</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- WORKSPACE -->
+        <main class="workspace">
+
+          <!-- VISIBLE DISCLAIMER BANNER -->
+          <div class="disclaimer-pill" role="note">
+            <span data-i18n="edu.notice">Informasi dan edukasi saja, bukan saran investasi (Information and education only, not investment advice). Semua angka bertanda sample.</span>
+            <span class="mono hide-mobile" style="color: var(--accent); flex-shrink: 0;">WIB · UTC+7</span>
+          </div>
+
+          <!-- ================================================================
+               SCREEN 1: RADAR HARI INI
+               ================================================================ -->
+          <section class="screen active" id="screen-radar" aria-labelledby="h-radar">
+            <div class="page-header">
+              <div>
+                <div class="kicker" data-i18n="radar.kicker">LIVE PULSE · SIMULASI SAMPLE</div>
+                <h1 class="h1-modern" id="h-radar" data-i18n="radar.title">Radar Pasar &amp; Pantauan Cepat</h1>
+                <p class="subtitle" data-i18n="radar.sub">Harga berkedip lembut saat berubah, klik kartu untuk membuka rincian, atau tekan Ctrl+K untuk lompat ke aset mana pun.</p>
+              </div>
+              <div class="seg-row" role="group" aria-label="Filter pasar">
+                <button type="button" class="seg-btn filter-btn" data-filter="all" aria-pressed="true" data-i18n="f.all">Semua</button>
+                <button type="button" class="seg-btn filter-btn" data-filter="idx" aria-pressed="false" data-i18n="f.idx">Saham BEI</button>
+                <button type="button" class="seg-btn filter-btn" data-filter="crypto" aria-pressed="false">Crypto</button>
+                <button type="button" class="seg-btn filter-btn" data-filter="global" aria-pressed="false" data-i18n="f.global">Global &amp; Emas</button>
+              </div>
+            </div>
+
+            <div class="bento">
+              <!-- Watchlist Quick Cards (Animated Sparklines + Live Flash!) -->
+              <div class="col-12 watch-grid" id="watchStrip">
+                <!-- Populated & updated dynamically by JS -->
+              </div>
+
+              <!-- Morning Pulse Hero Card (Expandable on Click!) -->
+              <div class="card hero-glow interactive col-8" id="briefExpandCard" tabindex="0" role="button" aria-expanded="false">
+                <div class="card-top">
+                  <span class="card-title" data-i18n="brief.title">⚡ Ringkasan Pagi &amp; Suasana Pasar (Klik untuk rincian)</span>
+                  <span class="mono meta"><span class="chev">▾</span> 07:35 WIB</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px;">
+                  <div>
+                    <div class="meta">IHSG · Indeks Utama BEI</div>
+                    <div class="hero-price" id="ihsgHero">7.314,20 <span class="sample-chip">sample</span></div>
+                  </div>
+                  <span class="delta-pill up" id="ihsgDelta">+0,68% ▲</span>
+                  <div class="meta" style="max-width: 42ch;" data-i18n="brief.summary">
+                    Perbankan besar dan komoditas emas menjaga sentimen tetap konstruktif, sementara Rupiah tenang di Rp15.845/USD.
+                  </div>
+                </div>
+                <div class="expand-body">
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                    <div>
+                      <strong style="color: var(--text-primary);" data-i18n="brief.exp1Title">Sejak Kunjungan Terakhir (6j lalu)</strong>
+                      <p style="margin-top: 4px;">BBCA +1,5% (sample) · BTC +2,4% (sample) · 1 pengingat SBN ST013 aktif.</p>
+                    </div>
+                    <div>
+                      <strong style="color: var(--text-primary);" data-i18n="brief.exp2Title">Status Geopolitik &amp; Kalender</strong>
+                      <p style="margin-top: 4px;" data-i18n="brief.exp2Body">Tidak ada eskalasi konflik besar 24 jam terakhir. Pembagian dividen tunai ASII dijadwalkan minggu depan.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Honest Data Unavailable + Try Again State -->
+              <div class="col-4" style="display: flex;">
+                <div class="unavail-box" style="width: 100%;" role="status" aria-live="polite">
+                  <div>
+                    <div style="font-weight: 700; font-size: 13.5px; color: var(--warn);" data-i18n="unavail.title">
+                      ⚠ Kurs CNY/IDR Tidak Tersedia
+                    </div>
+                    <p class="meta" id="unavailMsg" style="margin-top: 4px; color: var(--text-primary);" data-i18n="unavail.body">
+                      Sumber belum merespons (tidak pernah ditampilkan Rp0). Terakhir diperbarui 06:45 WIB.
+                    </p>
+                  </div>
+                  <button type="button" class="retry-action" id="retryBtn">
+                    ↻ <span data-i18n="common.tryAgain">Coba lagi</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Market Table -->
+              <div class="card col-8">
+                <div class="card-top">
+                  <span class="card-title" data-i18n="table.title">Daftar Aset Utama (Klik baris untuk buka grafik)</span>
+                  <span class="meta mono">LIVE SAMPLE</span>
+                </div>
+                <div class="market-list" id="marketTableBody">
+                  <!-- Rendered dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- Live Headlines & Bridge to Kitchen -->
+              <div class="card col-4">
+                <div class="card-top">
+                  <span class="card-title" data-i18n="news.title">Berita Terkini</span>
+                  <span class="nav-pill">RSS + News</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+                  <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                    <span class="nav-pill">BBCA · IDX</span>
+                    <p style="font-weight: 600; margin-top: 6px;">Pertumbuhan kredit korporasi menopang likuiditas bank buku empat pada kuartal ini</p>
+                    <span class="meta">CNBC Indonesia · 14m</span>
+                  </div>
+                  <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                    <span class="nav-pill">GLOBAL · FED</span>
+                    <p style="font-weight: 600; margin-top: 6px;">US Treasury yields steady as markets digest latest inflation expectations</p>
+                    <span class="meta">FXStreet · 39m</span>
+                  </div>
+                  <div>
+                    <span class="nav-pill">DAPUR · PIHPS</span>
+                    <p style="font-weight: 600; margin-top: 6px;">Curah hujan tinggi memengaruhi pasokan cabai rawit di sejumlah pasar induk Jawa</p>
+                    <button type="button" class="tv-link" style="margin-top: 5px; font-size: 12.5px;" data-nav="kitchen" data-i18n="news.toKitchen">Buka Radar Dapur →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 2: INTERACTIVE ASSET DETAIL & CHART
+               ================================================================ -->
+          <section class="screen" id="screen-detail" aria-labelledby="h-detail">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+              <button type="button" class="icon-pill" data-nav="radar" data-i18n="detail.back">← Kembali ke Radar</button>
+              <div class="seg-row" role="group" aria-label="Pilih aset cepat">
+                <button type="button" class="seg-btn asset-pick-btn" data-pick="BBCA" aria-pressed="true">BBCA.JK</button>
+                <button type="button" class="seg-btn asset-pick-btn" data-pick="BTC" aria-pressed="false">BTC/USD</button>
+                <button type="button" class="seg-btn asset-pick-btn" data-pick="XAU" aria-pressed="false">XAU/USD</button>
+                <button type="button" class="seg-btn asset-pick-btn" data-pick="NVDA" aria-pressed="false">NVDA</button>
+              </div>
+            </div>
+
+            <div class="card hero-glow" style="margin-bottom: 16px;">
+              <div class="page-header" style="margin-bottom: 0;">
+                <div>
+                  <div class="kicker" id="detKicker">SAHAM BEI · PERBANKAN · BBCA.JK</div>
+                  <h1 class="h1-modern" id="h-detail">Bank Central Asia Tbk</h1>
+                  <p class="subtitle" id="detStory">Bergerak stabil di paruh atas rentang 52 minggu; volume hari ini 1,24× median 20 sesi bursa.</p>
+                </div>
+                <div style="text-align: right;">
+                  <div>
+                    <span class="hero-price" id="detPrice">Rp10.125</span>
+                    <span class="sample-chip">sample</span>
+                  </div>
+                  <div style="margin-top: 6px; display: flex; gap: 8px; justify-content: flex-end; align-items: center;">
+                    <span class="delta-pill up" id="detDelta">+1,50% ▲</span>
+                    <span class="meta mono" id="detSubUnit">1 Lot = Rp1.012.500 (sample)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento">
+              <!-- Interactive Candlestick Chart + Hover Crosshair Readout -->
+              <div class="card col-8">
+                <div class="card-top" style="flex-wrap: wrap;">
+                  <span class="card-title" data-i18n="chart.title">Grafik Interaktif (Arahkan kursor/sentuh batang candle)</span>
+                  <div class="seg-row" role="group" aria-label="Timeframe">
+                    <button type="button" class="seg-btn tf-btn" aria-pressed="false">15m</button>
+                    <button type="button" class="seg-btn tf-btn" aria-pressed="false">1H</button>
+                    <button type="button" class="seg-btn tf-btn" aria-pressed="true">1D</button>
+                    <button type="button" class="seg-btn tf-btn" aria-pressed="false">1W</button>
+                    <button type="button" class="seg-btn tf-btn" aria-pressed="false">MAX</button>
+                  </div>
+                </div>
+
+                <div class="chart-stage">
+                  <div class="ohlc-readout" id="ohlcReadout">
+                    <span>Sesi: <strong style="color: var(--text-primary);">Hari ini (sample)</strong></span>
+                    <span>O: <strong>9.975</strong></span>
+                    <span>H: <strong>10.175</strong></span>
+                    <span>L: <strong>9.950</strong></span>
+                    <span>C: <strong style="color: var(--up);">10.125</strong></span>
+                  </div>
+
+                  <svg viewBox="0 0 680 220" width="100%" height="215" id="candleSvg" role="img" aria-label="Grafik candlestick interaktif dengan angka sample">
+                    <line x1="0" y1="40" x2="680" y2="40" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>
+                    <line x1="0" y1="110" x2="680" y2="110" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>
+                    <line x1="0" y1="180" x2="680" y2="180" stroke="var(--border-subtle)" stroke-dasharray="4 4"/>
+                    <g id="candleGroup"></g>
+                  </svg>
+
+                  <!-- Mandatory TradingView Attribution -->
+                  <div class="tv-bar">
+                    <span>Charting powered by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" class="tv-link">TradingView®</a> · Atribusi resmi selalu tampil</span>
+                    <span class="mono">SAMPLE DATA</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3-Horizon Sentiment + Expandable Evidence Pillars -->
+              <div class="card col-4">
+                <div class="card-top">
+                  <span class="card-title" data-i18n="sent.title">Suasana &amp; Bukti Data</span>
+                  <span class="delta-pill up" id="detSentBadge">Bullish (4/5)</span>
+                </div>
+                <p class="meta" data-i18n="sent.sub">Skala netral 5 tingkat dari berita, fundamental, dan tren — bukan ajakan beli/jual.</p>
+
+                <div class="sent-track" aria-label="Skala sentimen 5 tingkat">
+                  <div class="sent-seg"></div>
+                  <div class="sent-seg"></div>
+                  <div class="sent-seg"></div>
+                  <div class="sent-seg on-bull"></div>
+                  <div class="sent-seg"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+                  <span>Strong Bearish</span>
+                  <span>Neutral</span>
+                  <span>Strong Bullish</span>
+                </div>
+
+                <!-- Click-to-expand Evidence Cards -->
+                <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                  <div class="card interactive" style="padding: 11px 13px; border-radius: 12px;" data-expand>
+                    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+                      <span>1. Kesehatan Keuangan (F-Score)</span>
+                      <span class="mono">7/9 <span class="sample-chip">sample</span> <span class="chev">▾</span></span>
+                    </div>
+                    <div class="expand-body">ROE konsisten positif, arus kas operasi melampaui laba bersih pada laporan tahunan terakhir (sample).</div>
+                  </div>
+
+                  <div class="card interactive" style="padding: 11px 13px; border-radius: 12px;" data-expand>
+                    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+                      <span>2. Simulasi Monte Carlo (3B)</span>
+                      <span class="mono">±9,4% <span class="sample-chip">sample</span> <span class="chev">▾</span></span>
+                    </div>
+                    <div class="expand-body">2.000 jalur acak dengan tren masa lalu dinolkan (bukan ramalan untung). Rentang tengah P25–P75: Rp9.650 – Rp10.620 (sample).</div>
+                  </div>
+                </div>
+
+                <div class="meta" style="margin-top: 12px; padding: 9px 11px; border-radius: 10px; background: var(--bg-subtle);">
+                  Information and education only, not investment advice.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 3: RADAR DAPUR & EKONOMI NYATA (EXPANDABLE + CALCULATOR)
+               ================================================================ -->
+          <section class="screen" id="screen-kitchen" aria-labelledby="h-kitchen">
+            <div class="page-header">
+              <div>
+                <div class="kicker">PIHPS PASAR TRADISIONAL · MAKRO INDONESIA</div>
+                <h1 class="h1-modern" id="h-kitchen" data-i18n="kitchen.title">Radar Dapur &amp; Inflasi Harian</h1>
+                <p class="subtitle" data-i18n="kitchen.sub">Klik kartu bahan pokok untuk membuka rantai penyebab harga &amp; pola Lebaran, atau hitung belanja bulanan Anda.</p>
+              </div>
+              <div class="seg-row" role="group" aria-label="Pilih wilayah">
+                <button type="button" class="seg-btn prov-btn" data-mult="1" aria-pressed="true">Nasional</button>
+                <button type="button" class="seg-btn prov-btn" data-mult="1.08" aria-pressed="false">DKI Jakarta</button>
+                <button type="button" class="seg-btn prov-btn" data-mult="0.95" aria-pressed="false">Jawa Timur</button>
+              </div>
+            </div>
+
+            <div class="bento">
+              <!-- Expandable Staple Cards -->
+              <div class="card interactive col-4 expanded" data-expand tabindex="0">
+                <div class="card-top">
+                  <div>
+                    <div class="card-title">🌶 Cabai Rawit Merah</div>
+                    <div class="meta">Per kg · Klik kartu <span class="chev">▾</span></div>
+                  </div>
+                  <span class="delta-pill down">+11,4% ▲</span>
+                </div>
+                <div class="hero-price" style="font-size: 26px;" data-base-price="64500">Rp64.500</div>
+                <span class="sample-chip">sample</span>
+                <div class="expand-body">
+                  <strong>Kenapa naik?</strong> Curah hujan tinggi di sentra panen menghambat petik harian sehingga pasokan ke pasar induk turun.
+                  <div class="meta" style="margin-top: 8px;">Pola musiman 12 bulan (kuning = puncak jelang Lebaran):</div>
+                  <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 5px;">
+                    <span style="height: 12px; border-radius: 3px; background: var(--accent-soft);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--accent-soft);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--warn);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--warn);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--bg-subtle);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--bg-subtle);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--bg-subtle);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--bg-subtle);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--bg-subtle);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--accent-soft);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--accent-soft);"></span>
+                    <span style="height: 12px; border-radius: 3px; background: var(--warn);"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card interactive col-4" data-expand tabindex="0">
+                <div class="card-top">
+                  <div>
+                    <div class="card-title">🥚 Telur Ayam Ras</div>
+                    <div class="meta">Per kg · Klik kartu <span class="chev">▾</span></div>
+                  </div>
+                  <span class="delta-pill down">+4,2% ▲</span>
+                </div>
+                <div class="hero-price" style="font-size: 26px;" data-base-price="30200">Rp30.200</div>
+                <span class="sample-chip">sample</span>
+                <div class="expand-body">
+                  <strong>Kenapa bergerak?</strong> Permintaan rutin dapur makan bergizi sekolah aktif penuh di masa masuk sekolah, ditambah harga jagung pakan yang sedikit naik.
+                </div>
+              </div>
+
+              <div class="card interactive col-4" data-expand tabindex="0">
+                <div class="card-top">
+                  <div>
+                    <div class="card-title">🍚 Beras Medium</div>
+                    <div class="meta">Per kg · Klik kartu <span class="chev">▾</span></div>
+                  </div>
+                  <span class="delta-pill flat">+0,3% ▲</span>
+                </div>
+                <div class="hero-price" style="font-size: 26px;" data-base-price="14850">Rp14.850</div>
+                <span class="sample-chip">sample</span>
+                <div class="expand-body">
+                  <strong>Catatan kualitas data:</strong> Lonjakan 1 hari di satu kota yang esoknya langsung kembali normal otomatis ditandai sebagai <em>kemungkinan salah input data</em>.
+                </div>
+              </div>
+
+              <!-- Interactive Personal Kitchen Basket Calculator -->
+              <div class="card hero-glow col-7">
+                <div class="card-top">
+                  <span class="card-title" data-i18n="basket.title">🧺 Simulasi Belanja Dapur Bulanan Saya (Interaktif)</span>
+                  <span class="mono meta">SAMPLE</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Beras Medium (Rp14.850/kg sample)</span>
+                    <div class="qty-stepper">
+                      <button type="button" class="step-btn" data-item="rice" data-step="-1" aria-label="Kurangi beras">−</button>
+                      <span class="mono" id="qty-rice">10 kg</span>
+                      <button type="button" class="step-btn" data-item="rice" data-step="1" aria-label="Tambah beras">+</button>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Telur Ayam Ras (Rp30.200/kg sample)</span>
+                    <div class="qty-stepper">
+                      <button type="button" class="step-btn" data-item="egg" data-step="-1" aria-label="Kurangi telur">−</button>
+                      <span class="mono" id="qty-egg">4 kg</span>
+                      <button type="button" class="step-btn" data-item="egg" data-step="1" aria-label="Tambah telur">+</button>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Cabai Rawit (Rp64.500/kg sample)</span>
+                    <div class="qty-stepper">
+                      <button type="button" class="step-btn" data-item="chili" data-step="-1" aria-label="Kurangi cabai">−</button>
+                      <span class="mono" id="qty-chili">1 kg</span>
+                      <button type="button" class="step-btn" data-item="chili" data-step="1" aria-label="Tambah cabai">+</button>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: baseline;">
+                  <span class="meta" data-i18n="basket.total">Estimasi Keranjang Bulanan:</span>
+                  <div>
+                    <span class="mono" style="font-size: 22px; font-weight: 700;" id="basketTotal">Rp333.800</span>
+                    <span class="sample-chip">sample</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Macro & SBN Ritel Card -->
+              <div class="card col-5">
+                <div class="card-top">
+                  <span class="card-title">Ekonomi Makro &amp; SBN Ritel</span>
+                  <span class="nav-pill">BI · BPS · DJPPR</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <div style="padding: 12px; border-radius: 12px; background: var(--bg-subtle);">
+                    <div class="meta">BI-Rate</div>
+                    <div class="mono" style="font-size: 20px; font-weight: 700; margin-top: 2px;">6,00% <span class="sample-chip">sample</span></div>
+                  </div>
+                  <div style="padding: 12px; border-radius: 12px; background: var(--bg-subtle);">
+                    <div class="meta">SBN ST013</div>
+                    <div class="mono" style="font-size: 20px; font-weight: 700; margin-top: 2px; color: var(--accent);">6,40% <span class="sample-chip">sample</span></div>
+                  </div>
+                </div>
+                <p class="meta" style="margin-top: 10px;">Batas wilayah peta Indonesia: © OpenStreetMap contributors &amp; geoBoundaries (ODbL).</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 4: PORTOFOLIO, EMAS ANTAM & JURNAL KEPUTUSAN
+               ================================================================ -->
+          <section class="screen" id="screen-portfolio" aria-labelledby="h-port">
+            <div class="page-header">
+              <div>
+                <div class="kicker">TERSINKRON PRIBADI · TANPA SARAN TARGET BOBOT</div>
+                <h1 class="h1-modern" id="h-port" data-i18n="port.title">Portofolio, Emas Antam &amp; Jurnal Saya</h1>
+                <p class="subtitle" data-i18n="port.sub">Klik baris aset atau catatan jurnal untuk melihat rincian biaya dan hasil evaluasi 30 hari.</p>
+              </div>
+            </div>
+
+            <div class="bento">
+              <div class="card hero-glow col-7">
+                <div class="card-top">
+                  <span class="card-title" data-i18n="port.valTitle">Total Nilai Portofolio</span>
+                  <span class="delta-pill up">TWR +8,40% ▲ (sample)</span>
+                </div>
+                <div>
+                  <span class="hero-price">Rp148.500.000</span>
+                  <span class="sample-chip">sample</span>
+                </div>
+                <div style="margin-top: 16px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px;">
+                    <span><strong>Konsentrasi:</strong> Cukup Terdiversifikasi (HHI 0,19 sample)</span>
+                    <span class="meta">Informasi saja</span>
+                  </div>
+                  <div style="display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 3px;">
+                    <span style="width: 46%; background: var(--accent);"></span>
+                    <span style="width: 28%; background: var(--accent-2);"></span>
+                    <span style="width: 16%; background: var(--warn);"></span>
+                    <span style="width: 10%; background: var(--up);"></span>
+                  </div>
+                  <div class="meta" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+                    <span>● Saham BEI 46%</span>
+                    <span>● SBN Ritel 28%</span>
+                    <span>● Emas Antam 16%</span>
+                    <span>● Crypto 10%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card col-5">
+                <div class="card-top">
+                  <span class="card-title">Emas Antam &amp; Biaya Tercatat</span>
+                  <span class="nav-pill">Input Manual</span>
+                </div>
+                <p class="meta">Harga buyback manual Anda (situs resmi tidak di-scrape):</p>
+                <div class="mono" style="font-size: 20px; font-weight: 700; margin: 6px 0 12px;">
+                  Rp1.392.000 / gr <span class="sample-chip">sample</span>
+                </div>
+                <div style="padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 12.5px;">
+                  <strong>Biaya transaksi tercatat (dipisah per mata uang):</strong>
+                  <div class="mono" style="margin-top: 4px;">IDR: Rp185.000 · USD: US$4,20 <span class="sample-chip">sample</span></div>
+                </div>
+              </div>
+
+              <div class="card interactive col-12" data-expand tabindex="0">
+                <div class="card-top" style="margin-bottom: 4px;">
+                  <span class="card-title">📓 Jurnal Keputusan: BBCA.JK · 30 Hari Lalu (Klik untuk evaluasi)</span>
+                  <span class="delta-pill up">+3,8% sejak catatan ▲ <span class="chev">▾</span></span>
+                </div>
+                <p class="meta">"Menambah 2 lot setelah laporan kuartal karena kualitas aset dan ROE tetap terjaga."</p>
+                <div class="expand-body">
+                  Snapshot bukti saat dicatat: Harga Rp9.750 (sample) · Sentimen Menengah: Bullish · F-Score 7/9 (sample). Evaluasi ini murni catatan pribadi untuk belajar dari keputusan sendiri.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 5: TERMINAL FOCUS MODE
+               ================================================================ -->
+          <section class="screen" id="screen-terminal" aria-labelledby="h-term">
+            <div class="page-header">
+              <div>
+                <div class="kicker">COMPACT MULTI-PANEL WORKSPACE</div>
+                <h1 class="h1-modern" id="h-term">Terminal Mode (&gt;_)</h1>
+              </div>
+              <button type="button" class="icon-pill" data-nav="radar">← Kembali ke Radar Modern</button>
+            </div>
+
+            <div class="card" style="background: #050811; color: #E2E8F0; border-color: #1E293B; font-family: var(--font-mono); font-size: 13px;">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #0B1220; border: 1px solid #1E293B; border-radius: 10px; margin-bottom: 14px;">
+                <span style="color: #38BDF8; font-weight: 700;">CMD &gt;</span>
+                <span style="color: #FBBF24;">CMP BBCA BBRI</span>
+                <span style="margin-left: auto; color: #64748B;">WIB LIVE · SAMPLE</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                <div style="padding: 12px; border: 1px solid #1E293B; border-radius: 10px;">
+                  <div style="color: #38BDF8; font-weight: 700; margin-bottom: 8px;">[MONITOR · SAMPLE]</div>
+                  <div>BBCA.JK   10,125   <span style="color: #10B981;">+1.50% ▲</span></div>
+                  <div>BBRI.JK    4,680   <span style="color: #F43F5E;">-0.85% ▼</span></div>
+                  <div>BTC/USD   91,420   <span style="color: #10B981;">+2.35% ▲</span></div>
+                  <div>CNY/IDR   UNAVAIL  <span style="color: #FBBF24;">[RETRY]</span></div>
+                </div>
+                <div style="padding: 12px; border: 1px solid #1E293B; border-radius: 10px;">
+                  <div style="color: #38BDF8; font-weight: 700; margin-bottom: 8px;">[CORRELATION 30D · SAMPLE]</div>
+                  <div>BTC vs SPX : +0.42</div>
+                  <div>JCI vs USD : -0.58</div>
+                  <div>XAU vs USD : -0.36</div>
+                  <div style="color: #64748B; font-size: 11px; margin-top: 6px;">Korelasi bukan hubungan sebab-akibat.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- MANDATORY FOOTER -->
+        <footer class="app-footer">
+          <span data-i18n="footer.disclaimer">Information and education only, not investment advice · Informasi dan edukasi saja, bukan saran beli/jual atau janji untung.</span>
+          <span>AssetRadar v2 Mockup · Charts: TradingView® · Sample Data</span>
+        </footer>
+
+        <!-- SWIPEABLE FLOATING PHONE BOTTOM NAVIGATION -->
+        <div class="mobile-dock-wrap">
+          <nav class="mobile-dock" id="mobileDock" aria-label="Navigasi bawah HP (bisa digeser)">
+            <div class="dock-slider" id="dockSlider" aria-hidden="true"></div>
+            <button type="button" class="dock-btn" data-nav="radar" data-idx="0" aria-current="page">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Radar</span>
+            </button>
+            <button type="button" class="dock-btn" data-nav="detail" data-idx="1">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>
+              <span data-i18n="dock.detail">Riset</span>
+            </button>
+            <button type="button" class="dock-btn" data-nav="kitchen" data-idx="2">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+              <span data-i18n="dock.kitchen">Dapur</span>
+            </button>
+            <button type="button" class="dock-btn" data-nav="portfolio" data-idx="3">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
+              <span data-i18n="dock.mine">Milikku</span>
+            </button>
+            <button type="button" class="dock-btn" data-nav="terminal" data-idx="4">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Term</span>
+            </button>
+          </nav>
+          <div class="swipe-hint" data-i18n="dock.swipeHint">↔ Geser layar atau bar bawah untuk pindah tab</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       COMMAND / SEARCH PALETTE MODAL (Ctrl+K or /)
+       ======================================================================== -->
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Pencarian cepat aset dan halaman">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--accent); flex-shrink: 0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" class="cmd-input" id="cmdInput" placeholder="Ketik nama aset atau halaman (mis. BBCA, BTC, Dapur)..." autocomplete="off" />
+        <button type="button" class="kbd" id="closeCmdBtn">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE LOGIC (Live Sample Ticks, Flash, Ctrl+K, Expand, Swipe, i18n)
+       ======================================================================== -->
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TABS = ['radar', 'detail', 'kitchen', 'portfolio', 'terminal'];
+      let activeTab = 'radar';
+      let activeAssetKey = 'BBCA';
+      let activeFilter = 'all';
+      let lang = 'id';
+      let theme = 'dark';
+      let simRunning = !reducedMotion;
+
+      // Clearly-labelled SAMPLE assets for interactive simulation
+      const SAMPLE_ASSETS = {
+        BBCA: {
+          key: 'BBCA', code: 'BBCA.JK', name: 'Bank Central Asia Tbk', cat: 'idx', groupLabel: 'Saham BEI',
+          kicker: 'SAHAM BEI · PERBANKAN · BBCA.JK', prefix: 'Rp', price: 10125, step: 25, decimals: 0,
+          change: 1.50, subUnit: '1 Lot = Rp1.012.500 (sample)', sent: 'Bullish (4/5)',
+          story: 'Bergerak stabil di paruh atas rentang 52 minggu; volume hari ini 1,24× median 20 sesi bursa.',
+          points: [18, 16, 17, 13, 11, 9, 6]
+        },
+        BBRI: {
+          key: 'BBRI', code: 'BBRI.JK', name: 'Bank Rakyat Indonesia Tbk', cat: 'idx', groupLabel: 'Saham BEI',
+          kicker: 'SAHAM BEI · PERBANKAN · BBRI.JK', prefix: 'Rp', price: 4680, step: 10, decimals: 0,
+          change: -0.85, subUnit: '1 Lot = Rp468.000 (sample)', sent: 'Neutral (3/5)',
+          story: 'Menguji area keseimbangan bulanan dengan riwayat pembagian dividen tunai rutin setiap tahun.',
+          points: [8, 10, 12, 11, 15, 17, 18]
+        },
+        BTC: {
+          key: 'BTC', code: 'BTC/USD', name: 'Bitcoin · Spot Publik', cat: 'crypto', groupLabel: 'Crypto',
+          kicker: 'CRYPTO · SPOT PUBLIK · BTC/USD', prefix: 'US$', price: 91420, step: 65, decimals: 0,
+          change: 2.35, subUnit: '≈ Rp1,44 Miliar (sample)', sent: 'Bullish (4/5)',
+          story: 'Volatilitas harian aktif 24/7; ukuran gerak harian masih dalam rentang 1,4× deviasi standar 60 hari.',
+          points: [21, 17, 18, 12, 10, 8, 4]
+        },
+        XAU: {
+          key: 'XAU', code: 'XAU/USD', name: 'Emas Spot Dunia', cat: 'global', groupLabel: 'Komoditas',
+          kicker: 'KOMODITAS · EMAS DUNIA · XAU/USD', prefix: 'US$', price: 2658, step: 3, decimals: 0,
+          change: -0.40, subUnit: '≈ Rp1.354.000/gr spot (sample)', sent: 'Neutral (3/5)',
+          story: 'Bertahan dekat rekor tahunan seiring permintaan aset lindung nilai bank sentral global.',
+          points: [11, 10, 13, 12, 14, 13, 15]
+        },
+        NVDA: {
+          key: 'NVDA', code: 'NVDA', name: 'NVIDIA Corporation', cat: 'global', groupLabel: 'Saham AS',
+          kicker: 'SAHAM AS · SEMIKONDUKTOR · NVDA', prefix: 'US$', price: 138.60, step: 0.45, decimals: 2,
+          change: 1.12, subUnit: 'Laporan SEC EDGAR aktif (sample)', sent: 'Bullish (4/5)',
+          story: 'Pertumbuhan pendapatan tahunan kuat dengan ayunan harga historis yang lebih lebar dibanding indeks S&P 500.',
+          points: [19, 16, 12, 14, 9, 8, 6]
+        }
+      };
+
+      const CANDLES = [
+        { d: 'Sen -9', o: 9850, h: 9950, l: 9800, c: 9900 },
+        { d: 'Sel -8', o: 9900, h: 9975, l: 9825, c: 9850 },
+        { d: 'Rab -7', o: 9850, h: 10025, l: 9850, c: 10000 },
+        { d: 'Kam -6', o: 10000, h: 10075, l: 9925, c: 9950 },
+        { d: 'Jum -5', o: 9950, h: 10100, l: 9925, c: 10050 },
+        { d: 'Sen -4', o: 10050, h: 10125, l: 10000, c: 10075 },
+        { d: 'Sel -3', o: 10075, h: 10100, l: 9950, c: 9975 },
+        { d: 'Rab -2', o: 9975, h: 10150, l: 9950, c: 10100 },
+        { d: 'Kam -1', o: 10100, h: 10150, l: 10000, c: 10025 },
+        { d: 'Hari ini', o: 10025, h: 10175, l: 9975, c: 10125 }
+      ];
+
+      const I18N = {
+        id: {
+          'proto.badge': 'MOCKUP V2 MODERN · SIMULASI INTERAKTIF (ANGKA SAMPLE)',
+          'brand.tag': 'Pantauan Pasar & Ekonomi Nyata',
+          'nav.spaces': 'Menu Utama',
+          'nav.radar': 'Radar Hari Ini',
+          'nav.detail': 'Detail & Riset',
+          'nav.kitchen': 'Radar Dapur & Makro',
+          'nav.portfolio': 'Portofolio & Jurnal',
+          'health.title': 'Streaming Sample Aktif',
+          'health.sub': 'Tekan Ctrl+K untuk cari cepat aset atau halaman.',
+          'cmd.trigger': 'Cari BBCA, BTC, Emas, Cabai...',
+          'edu.notice': 'Informasi dan edukasi saja, bukan saran investasi (Information and education only, not investment advice). Semua angka bertanda sample.',
+          'radar.kicker': 'LIVE PULSE · SIMULASI SAMPLE',
+          'radar.title': 'Radar Pasar & Pantauan Cepat',
+          'radar.sub': 'Harga berkedip lembut saat berubah, klik kartu untuk membuka rincian, atau tekan Ctrl+K untuk lompat ke aset mana pun.',
+          'f.all': 'Semua',
+          'f.idx': 'Saham BEI',
+          'f.global': 'Global & Emas',
+          'brief.title': '⚡ Ringkasan Pagi & Suasana Pasar (Klik untuk rincian)',
+          'brief.summary': 'Perbankan besar dan komoditas emas menjaga sentimen tetap konstruktif, sementara Rupiah tenang di Rp15.845/USD.',
+          'unavail.title': '⚠ Kurs CNY/IDR Tidak Tersedia',
+          'unavail.body': 'Sumber belum merespons (tidak pernah ditampilkan Rp0). Terakhir diperbarui 06:45 WIB.',
+          'common.tryAgain': 'Coba lagi',
+          'table.title': 'Daftar Aset Utama (Klik baris untuk buka grafik)',
+          'news.title': 'Berita Terkini',
+          'news.toKitchen': 'Buka Radar Dapur →',
+          'detail.back': '← Kembali ke Radar',
+          'chart.title': 'Grafik Interaktif (Arahkan kursor/sentuh batang candle)',
+          'sent.title': 'Suasana & Bukti Data',
+          'sent.sub': 'Skala netral 5 tingkat dari berita, fundamental, dan tren — bukan ajakan beli/jual.',
+          'kitchen.title': 'Radar Dapur & Inflasi Harian',
+          'kitchen.sub': 'Klik kartu bahan pokok untuk membuka rantai penyebab harga & pola Lebaran, atau hitung belanja bulanan Anda.',
+          'basket.title': '🧺 Simulasi Belanja Dapur Bulanan Saya (Interaktif)',
+          'basket.total': 'Estimasi Keranjang Bulanan:',
+          'port.title': 'Portofolio, Emas Antam & Jurnal Saya',
+          'port.sub': 'Klik baris aset atau catatan jurnal untuk melihat rincian biaya dan hasil evaluasi 30 hari.',
+          'port.valTitle': 'Total Nilai Portofolio',
+          'footer.disclaimer': 'Information and education only, not investment advice · Informasi dan edukasi saja, bukan saran beli/jual atau janji untung.',
+          'dock.detail': 'Riset',
+          'dock.kitchen': 'Dapur',
+          'dock.mine': 'Milikku',
+          'dock.swipeHint': '↔ Geser layar atau bar bawah untuk pindah tab'
+        },
+        en: {
+          'proto.badge': 'MODERN V2 MOCKUP · INTERACTIVE SIMULATION (SAMPLE NUMBERS)',
+          'brand.tag': 'Market & Real Economy Pulse',
+          'nav.spaces': 'Main Spaces',
+          'nav.radar': 'Today’s Radar',
+          'nav.detail': 'Asset Detail & Research',
+          'nav.kitchen': 'Kitchen Radar & Macro',
+          'nav.portfolio': 'Portfolio & Journal',
+          'health.title': 'Sample Stream Active',
+          'health.sub': 'Press Ctrl+K to jump to any asset or space.',
+          'cmd.trigger': 'Search BBCA, BTC, Gold, Chili...',
+          'edu.notice': 'Information and education only, not investment advice. Every figure shown here is clearly labelled sample.',
+          'radar.kicker': 'LIVE PULSE · SAMPLE SIMULATION',
+          'radar.title': 'Market Radar & Quick Watch',
+          'radar.sub': 'Prices flash gently on sample ticks, cards expand on click, and Ctrl+K jumps straight to any asset.',
+          'f.all': 'All',
+          'f.idx': 'IDX Stocks',
+          'f.global': 'Global & Gold',
+          'brief.title': '⚡ Morning Brief & Market Mood (Click to expand)',
+          'brief.summary': 'Large-cap Indonesian banks and spot gold keep market breadth constructive while USD/IDR holds near Rp15,845.',
+          'unavail.title': '⚠ CNY/IDR Feed Unavailable',
+          'unavail.body': 'Upstream did not respond (never shown as 0). Last updated at 06:45 WIB.',
+          'common.tryAgain': 'Try again',
+          'table.title': 'Core Market Watch (Click any row to inspect chart)',
+          'news.title': 'Live Headlines',
+          'news.toKitchen': 'Open Kitchen Radar →',
+          'detail.back': '← Back to Radar',
+          'chart.title': 'Interactive Chart (Hover or tap any candle bar)',
+          'sent.title': 'Sentiment & Evidence',
+          'sent.sub': 'Neutral 5-step meter combining news, fundamentals, and trend — never a buy/sell call.',
+          'kitchen.title': 'Kitchen Radar & Daily Groceries',
+          'kitchen.sub': 'Click any staple card to reveal its price drivers & Lebaran seasonality, or adjust your monthly basket.',
+          'basket.title': '🧺 My Monthly Kitchen Basket (Interactive)',
+          'basket.total': 'Estimated Monthly Basket:',
+          'port.title': 'My Portfolio, Antam Gold & Decision Journal',
+          'port.sub': 'Click any holding or journal note to inspect recorded fees and 30-day review outcomes.',
+          'port.valTitle': 'Total Portfolio Value',
+          'footer.disclaimer': 'Information and education only, not investment advice — no buy/sell recommendations and no profit promises.',
+          'dock.detail': 'Research',
+          'dock.kitchen': 'Kitchen',
+          'dock.mine': 'My Space',
+          'dock.swipeHint': '↔ Swipe screen or bottom dock to switch tabs'
+        }
+      };
+
+      function fmtPrice(a) {
+        const num = a.decimals > 0
+          ? a.price.toFixed(a.decimals)
+          : Math.round(a.price).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US');
+        return a.prefix + num;
+      }
+
+      function fmtDelta(val) {
+        const sign = val >= 0 ? '+' : '−';
+        const arrow = val >= 0 ? '▲' : '▼';
+        const str = Math.abs(val).toFixed(2);
+        return sign + (lang === 'id' ? str.replace('.', ',') : str) + '% ' + arrow;
+      }
+
+      function sparkSvg(pts, up) {
+        const coords = pts.map((y, i) => (4 + i * 16) + ',' + y).join(' ');
+        const color = up ? 'var(--up)' : 'var(--down)';
+        return '<svg width="104" height="26" viewBox="0 0 104 26" aria-hidden="true">' +
+          '<polyline class="spark-path" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + coords + '"/>' +
+          '</svg>';
+      }
+
+      // Render Watchlist Strip + Market Table
+      function renderMarketLists(flashedKey, flashDir) {
+        const watchKeys = ['BBCA', 'BTC', 'XAU', 'NVDA'];
+        const strip = document.getElementById('watchStrip');
+        strip.innerHTML = watchKeys.map((k) => {
+          const a = SAMPLE_ASSETS[k];
+          const up = a.change >= 0;
+          const flashCls = flashedKey === k ? (flashDir > 0 ? 'flash-up' : 'flash-down') : '';
+          return '<button type="button" class="watch-tile ' + flashCls + '" data-open-asset="' + k + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
+              '<span class="sym-pill">' + a.code + '</span>' +
+              '<span class="delta-pill ' + (up ? 'up' : 'down') + '">' + fmtDelta(a.change) + '</span>' +
+            '</div>' +
+            '<div class="mono" style="font-size:19px;font-weight:700;">' + fmtPrice(a) + ' <span class="sample-chip">sample</span></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
+              '<span class="meta">' + a.groupLabel + '</span>' +
+              sparkSvg(a.points, up) +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        const list = Object.values(SAMPLE_ASSETS).filter((a) => activeFilter === 'all' || a.cat === activeFilter);
+        const head = '<div class="m-row head" aria-hidden="true">' +
+          '<span>Aset</span><span class="c-group">Kelompok</span><span class="c-spark">Tren 7H</span>' +
+          '<span style="text-align:right;">Harga (Sample)</span><span style="text-align:right;">24 Jam</span></div>';
+
+        const rows = list.map((a) => {
+          const up = a.change >= 0;
+          const flashCls = flashedKey === a.key ? (flashDir > 0 ? 'flash-up' : 'flash-down') : '';
+          return '<button type="button" class="m-row item" data-open-asset="' + a.key + '">' +
+            '<div><span class="sym-pill">' + a.code + '</span><span class="meta" style="display:block;">' + a.name + '</span></div>' +
+            '<div class="c-group"><span class="nav-pill">' + a.groupLabel + '</span></div>' +
+            '<div class="c-spark">' + sparkSvg(a.points, up) + '</div>' +
+            '<div class="price-num ' + flashCls + '">' + fmtPrice(a) + ' <span class="sample-chip">sample</span></div>' +
+            '<div style="text-align:right;"><span class="delta-pill ' + (up ? 'up' : 'down') + '">' + fmtDelta(a.change) + '</span></div>' +
+          '</button>';
+        }).join('');
+
+        document.getElementById('marketTableBody').innerHTML = head + rows;
+
+        document.querySelectorAll('[data-open-asset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectAsset(btn.getAttribute('data-open-asset'));
+            showScreen('detail');
+          });
+        });
+      }
+
+      function selectAsset(key) {
+        activeAssetKey = key;
+        const a = SAMPLE_ASSETS[key];
+        document.getElementById('detKicker').textContent = a.kicker;
+        document.getElementById('h-detail').textContent = a.name;
+        document.getElementById('detStory').textContent = a.story;
+        document.getElementById('detPrice').textContent = fmtPrice(a);
+        const dEl = document.getElementById('detDelta');
+        dEl.textContent = fmtDelta(a.change);
+        dEl.className = 'delta-pill ' + (a.change >= 0 ? 'up' : 'down');
+        document.getElementById('detSubUnit').textContent = a.subUnit;
+        document.getElementById('detSentBadge').textContent = a.sent;
+        document.querySelectorAll('.asset-pick-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-pick') === key));
+        });
+        renderCandles(a.price / 10125);
+      }
+
+      function renderCandles(scale) {
+        const g = document.getElementById('candleGroup');
+        const min = 9750 * scale;
+        const max = 10220 * scale;
+        const yOf = (v) => 195 - ((v - min) / (max - min)) * 165;
+        g.innerHTML = CANDLES.map((c, i) => {
+          const o = c.o * scale, h = c.h * scale, l = c.l * scale, cl = c.c * scale;
+          const x = 44 + i * 62;
+          const up = cl >= o;
+          const col = up ? 'var(--up)' : 'var(--down)';
+          const top = yOf(Math.max(o, cl));
+          const bot = yOf(Math.min(o, cl));
+          return '<g class="candle-hit" data-idx="' + i + '">' +
+            '<rect x="' + (x - 22) + '" y="10" width="44" height="200" fill="transparent"/>' +
+            '<line x1="' + x + '" y1="' + yOf(h).toFixed(1) + '" x2="' + x + '" y2="' + yOf(l).toFixed(1) + '" stroke="' + col + '" stroke-width="2.2"/>' +
+            '<rect x="' + (x - 11) + '" y="' + top.toFixed(1) + '" width="22" height="' + Math.max(5, bot - top).toFixed(1) + '" fill="' + col + '" rx="3"/>' +
+          '</g>';
+        }).join('');
+
+        const a = SAMPLE_ASSETS[activeAssetKey];
+        const fmtN = (v) => a.decimals > 0 ? v.toFixed(a.decimals) : Math.round(v).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US');
+        g.querySelectorAll('.candle-hit').forEach((el) => {
+          const show = () => {
+            const c = CANDLES[Number(el.getAttribute('data-idx'))];
+            document.getElementById('ohlcReadout').innerHTML =
+              '<span>Sesi: <strong style="color:var(--text-primary);">' + c.d + ' (sample)</strong></span>' +
+              '<span>O: <strong>' + fmtN(c.o * scale) + '</strong></span>' +
+              '<span>H: <strong>' + fmtN(c.h * scale) + '</strong></span>' +
+              '<span>L: <strong>' + fmtN(c.l * scale) + '</strong></span>' +
+              '<span>C: <strong style="color:' + (c.c >= c.o ? 'var(--up)' : 'var(--down)') + ';">' + fmtN(c.c * scale) + '</strong></span>';
+          };
+          el.addEventListener('mouseenter', show);
+          el.addEventListener('touchstart', show, { passive: true });
+        });
+      }
+
+      // Simulated Calm Live Sample Ticks (Flashes Green/Red; Disabled under Reduced Motion)
+      setInterval(() => {
+        if (!simRunning || reducedMotion) return;
+        const keys = Object.keys(SAMPLE_ASSETS);
+        const k = keys[Math.floor(Math.random() * keys.length)];
+        const a = SAMPLE_ASSETS[k];
+        const dir = Math.random() > 0.46 ? 1 : -1;
+        a.price = Math.max(a.step * 10, +(a.price + dir * a.step).toFixed(a.decimals));
+        a.change = +(a.change + dir * 0.08).toFixed(2);
+        const lastPt = a.points[a.points.length - 1];
+        a.points = a.points.slice(1).concat([Math.max(3, Math.min(23, lastPt - dir * 2))]);
+
+        renderMarketLists(k, dir);
+        if (activeAssetKey === k) {
+          const pEl = document.getElementById('detPrice');
+          pEl.textContent = fmtPrice(a);
+          pEl.classList.remove('flash-up', 'flash-down');
+          void pEl.offsetWidth;
+          pEl.classList.add(dir > 0 ? 'flash-up' : 'flash-down');
+          const dEl = document.getElementById('detDelta');
+          dEl.textContent = fmtDelta(a.change);
+          dEl.className = 'delta-pill ' + (a.change >= 0 ? 'up' : 'down');
+        }
+      }, 2600);
+
+      // Screen Switching + Sliding Phone Dock Indicator
+      function showScreen(id) {
+        if (!TABS.includes(id)) return;
+        activeTab = id;
+        const idx = TABS.indexOf(id);
+        document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + id));
+        document.querySelectorAll('[data-nav]').forEach((b) => {
+          if (b.classList.contains('nav-btn') || b.classList.contains('dock-btn')) {
+            if (b.getAttribute('data-nav') === id) b.setAttribute('aria-current', 'page');
+            else b.removeAttribute('aria-current');
+          }
+        });
+        document.querySelectorAll('[data-go]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-go') === id));
+        });
+        document.getElementById('dockSlider').style.transform = 'translateX(' + (idx * 100) + '%)';
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => showScreen(b.getAttribute('data-nav'))));
+      document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => showScreen(b.getAttribute('data-go'))));
+      document.querySelectorAll('.asset-pick-btn').forEach((b) => b.addEventListener('click', () => selectAsset(b.getAttribute('data-pick'))));
+
+      // Filter buttons on Radar
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderMarketLists();
+        });
+      });
+
+      // Expandable Cards on Click / Enter
+      function toggleExpand(el) {
+        const open = el.classList.toggle('expanded');
+        el.setAttribute('aria-expanded', String(open));
+      }
+      document.getElementById('briefExpandCard').addEventListener('click', function () { toggleExpand(this); });
+      document.querySelectorAll('[data-expand]').forEach((card) => {
+        card.addEventListener('click', () => toggleExpand(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpand(card); }
+        });
+      });
+
+      // Interactive Kitchen Basket Calculator & Province Multiplier
+      const basketQty = { rice: 10, egg: 4, chili: 1 };
+      function updateBasket() {
+        document.getElementById('qty-rice').textContent = basketQty.rice + ' kg';
+        document.getElementById('qty-egg').textContent = basketQty.egg + ' kg';
+        document.getElementById('qty-chili').textContent = basketQty.chili + ' kg';
+        const total = basketQty.rice * 14850 + basketQty.egg * 30200 + basketQty.chili * 64500;
+        document.getElementById('basketTotal').textContent = 'Rp' + total.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US');
+      }
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.getAttribute('data-item');
+          basketQty[item] = Math.max(0, basketQty[item] + Number(btn.getAttribute('data-step')));
+          updateBasket();
+        });
+      });
+      document.querySelectorAll('.prov-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.prov-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          const m = Number(btn.getAttribute('data-mult'));
+          document.querySelectorAll('[data-base-price]').forEach((el) => {
+            const val = Math.round((Number(el.getAttribute('data-base-price')) * m) / 50) * 50;
+            el.textContent = 'Rp' + val.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US');
+          });
+        });
+      });
+
+      // Timeframe buttons
+      document.querySelectorAll('.tf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tf-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderCandles((SAMPLE_ASSETS[activeAssetKey].price / 10125) * (0.98 + Math.random() * 0.04));
+        });
+      });
+
+      // Unavailable Retry Button
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        document.getElementById('unavailMsg').textContent = lang === 'id'
+          ? 'Mencoba ulang sumber resmi... Tetap jujur tanpa menampilkan Rp0 atau angka palsu.'
+          : 'Retrying upstream source... Never shows Rp0 or fake numbers on failure.';
+      });
+
+      // Theme, Language, Viewport & Simulation Controls
+      function toggleTheme() {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('themeGlyph').textContent = theme === 'dark' ? '☾' : '☀';
+        document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Dark' : 'Light';
+        document.getElementById('btnTheme').setAttribute('aria-pressed', String(theme === 'dark'));
+      }
+
+      function toggleLang() {
+        lang = lang === 'id' ? 'en' : 'id';
+        document.documentElement.lang = lang;
+        document.getElementById('langBadge').textContent = lang.toUpperCase();
+        const d = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        renderMarketLists();
+        selectAsset(activeAssetKey);
+        updateBasket();
+      }
+
+      document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+      document.getElementById('appThemeBtn').addEventListener('click', toggleTheme);
+      document.getElementById('btnLang').addEventListener('click', toggleLang);
+      document.getElementById('appLangBtn').addEventListener('click', toggleLang);
+
+      document.getElementById('btnSimToggle').addEventListener('click', function () {
+        simRunning = !simRunning;
+        this.setAttribute('aria-pressed', String(simRunning));
+        this.textContent = simRunning ? '⚡ Tick Sample: ON' : '⏸ Tick Sample: PAUSED';
+        document.getElementById('protoPulse').classList.toggle('paused', !simRunning);
+        document.getElementById('sidePulse').classList.toggle('paused', !simRunning);
+      });
+
+      document.getElementById('vpDesktop').addEventListener('click', () => {
+        document.body.setAttribute('data-viewport', 'desktop');
+        document.getElementById('vpDesktop').setAttribute('aria-pressed', 'true');
+        document.getElementById('vpPhone').setAttribute('aria-pressed', 'false');
+      });
+      document.getElementById('vpPhone').addEventListener('click', () => {
+        document.body.setAttribute('data-viewport', 'phone');
+        document.getElementById('vpPhone').setAttribute('aria-pressed', 'true');
+        document.getElementById('vpDesktop').setAttribute('aria-pressed', 'false');
+      });
+
+      // Working Command / Search Palette (Ctrl+K or /)
+      const CMD_ITEMS = [
+        { label: 'BBCA.JK — Bank Central Asia Tbk', tag: 'Saham BEI · Sample', run: () => { selectAsset('BBCA'); showScreen('detail'); } },
+        { label: 'BBRI.JK — Bank Rakyat Indonesia Tbk', tag: 'Saham BEI · Sample', run: () => { selectAsset('BBRI'); showScreen('detail'); } },
+        { label: 'BTC/USD — Bitcoin Spot', tag: 'Crypto · Sample', run: () => { selectAsset('BTC'); showScreen('detail'); } },
+        { label: 'XAU/USD — Emas Spot Dunia', tag: 'Komoditas · Sample', run: () => { selectAsset('XAU'); showScreen('detail'); } },
+        { label: 'NVDA — NVIDIA Corporation', tag: 'Saham AS · Sample', run: () => { selectAsset('NVDA'); showScreen('detail'); } },
+        { label: 'Radar Dapur — Cabai, Telur, Beras (PIHPS)', tag: 'Halaman', run: () => showScreen('kitchen') },
+        { label: 'Portofolio, Emas Antam & Jurnal Keputusan', tag: 'Halaman', run: () => showScreen('portfolio') },
+        { label: 'Mode Terminal (>_)', tag: 'Fokus', run: () => showScreen('terminal') }
+      ];
+
+      let cmdIdx = 0;
+      let filteredCmd = CMD_ITEMS;
+      const cmdBackdrop = document.getElementById('cmdBackdrop');
+      const cmdInput = document.getElementById('cmdInput');
+      const cmdResults = document.getElementById('cmdResults');
+
+      function renderCmd() {
+        const q = cmdInput.value.trim().toLowerCase();
+        filteredCmd = CMD_ITEMS.filter((it) => !q || it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
+        cmdIdx = Math.min(cmdIdx, Math.max(0, filteredCmd.length - 1));
+        cmdResults.innerHTML = filteredCmd.length
+          ? filteredCmd.map((it, i) =>
+              '<button type="button" class="cmd-item ' + (i === cmdIdx ? 'selected' : '') + '" data-cidx="' + i + '">' +
+              '<strong>' + it.label + '</strong><span class="nav-pill">' + it.tag + '</span></button>'
+            ).join('')
+          : '<div class="meta" style="padding:14px;text-align:center;">Tidak ditemukan hasil yang cocok.</div>';
+        cmdResults.querySelectorAll('.cmd-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            filteredCmd[Number(el.getAttribute('data-cidx'))].run();
+            closeCmd();
+          });
+        });
+      }
+
+      function openCmd() {
+        cmdBackdrop.classList.add('open');
+        cmdInput.value = '';
+        cmdIdx = 0;
+        renderCmd();
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+      function closeCmd() { cmdBackdrop.classList.remove('open'); }
+
+      document.getElementById('openCmdBtn').addEventListener('click', openCmd);
+      document.getElementById('closeCmdBtn').addEventListener('click', closeCmd);
+      cmdBackdrop.addEventListener('click', (e) => { if (e.target === cmdBackdrop) closeCmd(); });
+      cmdInput.addEventListener('input', renderCmd);
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          cmdBackdrop.classList.contains('open') ? closeCmd() : openCmd();
+          return;
+        }
+        if (e.key === '/' && !cmdBackdrop.classList.contains('open') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          openCmd();
+          return;
+        }
+        if (!cmdBackdrop.classList.contains('open')) return;
+        if (e.key === 'Escape') closeCmd();
+        else if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, filteredCmd.length); renderCmd(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + filteredCmd.length) % Math.max(1, filteredCmd.length); renderCmd(); }
+        else if (e.key === 'Enter' && filteredCmd[cmdIdx]) { e.preventDefault(); filteredCmd[cmdIdx].run(); closeCmd(); }
+      });
+
+      // Swipeable Mobile Bottom Dock & Workspace Swipe on Phone Width
+      let startX = null, startY = null;
+      const surface = document.getElementById('swipeSurface');
+      surface.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      surface.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const cur = TABS.indexOf(activeTab);
+          const next = dx < 0 ? Math.min(TABS.length - 1, cur + 1) : Math.max(0, cur - 1);
+          if (next !== cur) showScreen(TABS[next]);
+        }
+      }, { passive: true });
+
+      const dock = document.getElementById('mobileDock');
+      let dockDragging = false;
+      dock.addEventListener('pointerdown', () => { dockDragging = true; });
+      window.addEventListener('pointerup', () => { dockDragging = false; });
+      dock.addEventListener('pointermove', (e) => {
+        if (!dockDragging) return;
+        const rect = dock.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(0.99, (e.clientX - rect.left) / rect.width));
+        const idx = Math.floor(ratio * TABS.length);
+        if (TABS[idx] && TABS[idx] !== activeTab) showScreen(TABS[idx]);
+      });
+
+      // Initial render
+      renderMarketLists();
+      selectAsset('BBCA');
+      updateBasket();
+    })();
+  </script>
+</body>
+</html>

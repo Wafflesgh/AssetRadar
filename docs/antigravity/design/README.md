@@ -102,3 +102,28 @@ Instead of making the owner remember 8 flyouts and ~27 separate routes, the app 
 3. **No horizontal scrolling at 375px:** Responsive 2-line asset rows and stacked cards keep every number legible with one thumb on a small phone.
 4. **Safer against misunderstandings:** Neutral 5-level sentiment bars, inline educational disclaimers, visible TradingView attribution, and explicit amber **"Unavailable + Retry"** cards make it impossible to confuse missing data with zero or statistical history with a profit promise.
 5. **Restful day and night:** Warm paper light mode prevents eye strain during daytime reading, while slate dark mode and tabular monospace numbers keep live updates steady without casino flashiness.
+
+---
+
+## 7. v2 Changes (`mockup-v2.html` — Modern, Bold & Interactive Revision)
+
+> **Comparison note:** `mockup.html` is preserved untouched as v1 ("Morning Ledger") so both versions can be opened side by side. Open `mockup-v2.html` for the modern interactive direction ("Kinetic Pulse").
+
+Based on owner feedback that v1's newspaper/serif aesthetic felt old-fashioned and static, **v2 (`mockup-v2.html`)** moves to a crisp, modern fintech feel inspired by Linear, Wise, and Stockbit Pro while keeping every project safety rule intact:
+
+1. **Modern Geometric Typography (No Serif):**
+   - Dropped `Newsreader` completely.
+   - **Plus Jakarta Sans** (`400–800`, tight `-0.03em` tracking on headings) handles all titles, cards, and bilingual UI—giving a sharp contemporary Indonesian fintech look with zero "old newspaper" feel.
+   - **JetBrains Mono** (`500–700`, `tabular-nums`) renders `28px–34px` hero prices, `%` pills, candle OHLC readouts, and Terminal panels so numbers command immediate visual hierarchy and never jitter when ticking.
+
+2. **Bolder Color System & Clean Bento Depth (Dark & Light):**
+   - **Dark Mode ("Obsidian Electric", default):** Deep `#070B14` canvas, `#0F172A` crisp slate cards with subtle top-edge inner highlights, `#38BDF8` Electric Sky-Cyan + `#6366F1` Indigo ambient mesh accents, `#10B981` Emerald Up, and `#F43F5E` Rose Down.
+   - **Light Mode ("Crisp Daylight"):** `#F1F5FB` architectural cool mist canvas, pure `#FFFFFF` elevated cards, bold `#0284C7` Cobalt-Blue primary (`#FFFFFF` text on active pills for strong WCAG AA contrast), `#059669` Up, and `#E11D48` Down.
+   - Frosted glass (`backdrop-filter: blur(16px–20px)`) is used purposefully only on the sticky top bar, the `Ctrl+K` command modal, and the floating mobile dock.
+
+3. **Alive & Interactive (Yet Calm, Respecting `prefers-reduced-motion`):**
+   - **Live Sample Price Flash:** Every ~2.6 seconds, sample quotes gently tick and flash emerald green or rose red (with a pause/resume toggle in the top bar, and automatically disabled when `prefers-reduced-motion: reduce` is enabled).
+   - **Animated Sparklines & Hoverable Candlestick Chart:** Sparklines draw smoothly on load, and hovering or touching any candle bar on Asset Detail updates the live OHLC readout bar above the chart.
+   - **Working `Ctrl+K` / `/` Command Search:** Instant keyboard-navigable (`↑/↓/Enter/Esc`) search modal that filters assets and pages and dynamically loads `BBCA.JK`, `BBRI.JK`, `BTC/USD`, `XAU/USD`, or `NVDA` into the Asset Detail view.
+   - **Click-to-Expand Cards & Live Kitchen Basket Calculator:** Morning Brief, Sentiment Evidence pillars, Decision Journal, and all Kitchen Radar staple cards expand smoothly on click, alongside working `−/+` stepper buttons that recalculate monthly kitchen basket costs live.
+   - **Swipeable Floating Phone Dock (`375px`):** Features a smooth sliding active-tab pill (`translateX`) that responds to tapping, dragging across the dock, or swiping left/right across the phone screen.

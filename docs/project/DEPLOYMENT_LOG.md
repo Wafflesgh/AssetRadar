@@ -8,7 +8,20 @@ Catatan seluruh deploy aplikasi dari awal hingga produksi saat ini (terbaru di a
 
 ## 2026-12-30 — Google Cloud Run (Project Baru: `video-studio-516307`)
 
-### Deploy #3 — Revisi `assetradar-00003-w9b` (Live saat ini)
+### Deploy #4 — Revisi `assetradar-00004-zqv` (Live saat ini)
+- **Waktu (WIB):** `2026-12-30 23:42:19 WIB` s.d. `2026-12-30 23:44:33 WIB` *(durasi build & deploy: **134 detik** / 2 menit 14 detik)*
+- **Sumber:** Eksekusi `gcloud run deploy` oleh Antigravity + verifikasi browser & `status-check.mjs`, commit `640db6c`
+- **Commit:** `640db6c` (*Project documentation set in docs/project*, di atas `62145d5` *Big features B1-B6 and design step 1*)
+- **Layanan / URL:** `assetradar` (`asia-southeast1`) — `https://assetradar-723223152324.asia-southeast1.run.app`
+- **Pengaturan:** Sama persis dengan `assetradar-00003-w9b`: `--min-instances=0`, `--max-instances=1`, `--cpu=1`, `--memory=1Gi`, `--timeout=600`, `--cpu-throttling` (*request-based*), `--allow-unauthenticated`, `FIRESTORE_PROJECT=video-studio-516307`, `VAPID_SUBJECT`, dan 7 secret dari Secret Manager.
+- **Hasil:** **BERHASIL** (100% traffic).
+  - `GET /api/health` → `{"ok":true,"host":"cloudRun","serverless":true,"uptimeSec":37}`
+  - `GET /api/sync/status` → `{"enabled":true,"passphraseConfigured":true,"database":"firestore","loggedIn":false,...}`
+  - `node scripts/status-check.mjs` → `Summary: 9 OK, 4 WARN, 1 FAIL` *(1 FAIL hanya dari upstream BIS statistics API HTTP 503 yang sudah tercatat di `INC-20261230-05`; fitur opsional aktif: `database, sync, push, cron, finnhub, bps`)*.
+  - Verifikasi browser tanpa login: `#/portfolio/annual`, `#/portfolio/stress`, `#/portfolio/goals`, `#/calendar` (toggle *My stocks only* + jadwal mingguan termasuk FOMC), `#/story/aapl` (panel *Earnings reaction history* memuat 12 laporan + median + vs S&P 500), serta warna desain v2 baru pada mode terang & gelap terverifikasi (CSS `/assets/index-DWsRpwcG.css` memuat `#f1f5fb`, `#0284c7`, `#070b14`, `#38bdf8`).
+- **Error saat deploy:** Tidak ada.
+
+### Deploy #3 — Revisi `assetradar-00003-w9b` (digantikan `00004-zqv`)
 - **Waktu (WIB):** `2026-12-30 20:51:10 WIB` *(selesai; mulai ~20:49 WIB, durasi 2 menit 4 detik)*
 - **Sumber:** `docs/CLOUD_RUN_SETUP_REPORT.md` (§4), commit `bce0df8` / `744a2e7`
 - **Commit:** `bce0df8` (*Count Firestore as the database in diagnostics; steady a timing test*)
@@ -90,3 +103,4 @@ Catatan seluruh deploy aplikasi dari awal hingga produksi saat ini (terbaru di a
 | Waktu (WIB) | Perubahan | Oleh |
 | :--- | :--- | :--- |
 | 2026-12-30 23:05:00 WIB | Pembuatan `DEPLOYMENT_LOG.md` v1.0 merangkum seluruh riwayat deploy AI Studio, Vercel, dan Google Cloud Run beserta error deploy dan perbaikannya. | Antigravity (executor) |
+| 2026-12-30 23:52:02 WIB | Menambahkan catatan Deploy #4 revisi `assetradar-00004-zqv` (commit `640db6c`, fitur B1–B6 + D1 + docs/project) dan hasil verifikasi live. | Antigravity (executor) |
