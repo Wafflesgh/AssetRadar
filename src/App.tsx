@@ -38,6 +38,7 @@ import { SidebarNav, BottomNav, NavTab } from './components/Navigation.tsx';
 import { RadarLogo } from './components/RadarLogo.tsx';
 import { RadarView } from './components/RadarView.tsx';
 import { lazyPage, PageBoundary } from './components/PageBoundary.tsx';
+import { IdlePause, useIdle } from './components/IdlePause.tsx';
 import { AssetDetailView } from './components/AssetDetailView.tsx';
 import { GeoAlertBanner } from './components/GeoAlertBanner.tsx';
 import { HeaderSearch } from './components/HeaderSearch.tsx';
@@ -76,6 +77,7 @@ const IndonesianStocksView = lazyPage(() => import('./components/IndonesianStock
 const IdxCalendarView = lazyPage(() => import('./components/IdxCalendarView.tsx').then((m) => ({ default: m.IdxCalendarView })));
 
 export default function App() {
+  const idle = useIdle();
   // Re-renders the whole app when the language changes
   const t = useT();
   const [activeTab, setActiveTab] = useState<NavTab>(() => {
@@ -495,6 +497,7 @@ export default function App() {
             : 'flex-1 w-full min-w-0 max-w-7xl 2xl:max-w-[105rem] mx-auto px-4 sm:px-6 md:px-8 py-5 md:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10'
         }
       >
+        {idle ? <IdlePause /> : (
         <PageBoundary key={activeTab}>
         {isTerminal && (
           <TerminalView
@@ -629,6 +632,7 @@ export default function App() {
           />
         )}
         </PageBoundary>
+        )}
       </main>
 
       {/* Mandatory Footer on Every Page (Spec Section 9) */}

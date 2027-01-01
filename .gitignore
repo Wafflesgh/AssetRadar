@@ -10,3 +10,6 @@ coverage/
 .codebase-memory/
 backups/
 .claude/settings.local.json
+
+# Firebase CLI cache
+.firebase/

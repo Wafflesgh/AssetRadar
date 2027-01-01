@@ -1,9 +1,10 @@
 /**
- * idle.ts — Tells when nobody has used the page for 30 minutes (no mouse, touch, scroll or key).
- * The live streams then step back to polling every 5 min: on Cloud Run an open stream keeps the server
+ * idle.ts — Tells when nobody has used the page for 10 minutes (no mouse, touch, scroll or key).
+ * The app then times out: every feed stops and a "paused" screen replaces the page until the next
+ * input (owner's request, 1 Jan 2027). On Cloud Run an open stream or polling keeps the server
  * running and billed, so a tab left visible overnight would otherwise cost all night.
  */
-export const IDLE_AFTER_MS = 30 * 60_000;
+export const IDLE_AFTER_MS = 10 * 60_000;
 
 export const isIdleAt = (lastInputAt: number, now: number): boolean => now - lastInputAt >= IDLE_AFTER_MS;
 

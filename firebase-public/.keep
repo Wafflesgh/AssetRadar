@@ -1,0 +1,2 @@
+firebase-public/ — intentionally empty: Firebase Hosting serves nothing itself and sends every
+request to the Cloud Run service "assetradar" (see firebase.json). Dotfiles are not deployed.

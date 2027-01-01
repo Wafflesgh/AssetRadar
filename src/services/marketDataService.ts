@@ -37,9 +37,6 @@ import { isStreamStalled, reconnectDelayMs } from '../utils/priceStream.ts';
 import { getLang, langParam } from '../i18n/index.ts';
 import { ownerHeaders } from './syncService.ts';
 
-/** Fallback polling pace per feed while the page is idle. */
-const IDLE_POLL_MS = 5 * 60_000;
-
 export type ConnectionState = 'live' | 'reconnecting' | 'delayed' | 'offline';
 /** How non-crypto prices arrive: pushed by the server stream, or REST polling as the fallback. */
 export type FeedMode = 'streaming' | 'polling';
@@ -123,8 +120,6 @@ export class MarketDataManager {
   private indodaxPollTimer: ReturnType<typeof setInterval> | null = null;
   private yahooPollTimer: ReturnType<typeof setInterval> | null = null;
   private goldPollTimer: ReturnType<typeof setInterval> | null = null;
-  /** Last fallback poll per feed while the page is idle (see `idleSkip`). */
-  private idlePolledAt: Record<string, number> = {};
   private quotesPollTimer: ReturnType<typeof setInterval> | null = null;
   private lastTrackedKey = '';
   private isDestroyed = false;
@@ -174,19 +169,8 @@ export class MarketDataManager {
     this.connectPriceStream();
     this.startPollingTimers();
     this.connectBinanceLive();
-    // Idle page: drop the stream (the polling timers take over), reconnect on the next input
-    this.liveUnsubs.push(
-      onIdleChange((idle) => {
-        if (this.isDestroyed) return;
-        if (idle) {
-          this.disconnectPriceStream();
-          this.callbacks.onFeedModeChange?.('polling');
-        } else {
-          this.streamAttempts = 0;
-          this.connectPriceStream();
-        }
-      })
-    );
+    // Idle page (timed out): stop every feed like a hidden tab, reconnect on the next input
+    this.liveUnsubs.push(onIdleChange(() => this.handleVisibilityChange()));
   }
 
   public stop(): void {
@@ -304,8 +288,8 @@ export class MarketDataManager {
 
   private handleVisibilityChange(): void {
     if (this.isDestroyed) return;
-    if (document.visibilityState === 'hidden') {
-      // Disconnect while the tab is hidden
+    if (document.visibilityState === 'hidden' || isIdle()) {
+      // Disconnect while the tab is hidden or timed out
       this.disconnectWebSocket();
       this.disconnectPriceStream();
       this.clearPollingTimers();
@@ -639,27 +623,18 @@ export class MarketDataManager {
     // 2–4 run only while the price stream is down (it pushes the same prices):
     // 2. Yahoo Finance polling every 10 seconds (stocks, indices, commodities, currencies)
     this.yahooPollTimer = setInterval(() => {
-      if (!this.streaming && !this.idleSkip('yahoo')) this.pollYahoo();
+      if (!this.streaming && !isIdle()) this.pollYahoo();
     }, 10_000);
 
     // 3. On-demand quotes for tracked IDX universe stocks every 10 seconds
     this.quotesPollTimer = setInterval(() => {
-      if (!this.streaming && trackedUniverseSymbols().length > 0 && !this.idleSkip('quotes')) this.pollTrackedQuotes();
+      if (!this.streaming && trackedUniverseSymbols().length > 0 && !isIdle()) this.pollTrackedQuotes();
     }, 10_000);
 
     // 4. Spot gold polling every 30 seconds (server caches gold-api.com for 30 s)
     this.goldPollTimer = setInterval(() => {
-      if (!this.streaming && !this.idleSkip('gold')) this.pollGold();
+      if (!this.streaming && !isIdle()) this.pollGold();
     }, 30_000);
-  }
-
-  /** Idle page: poll each server feed only every 5 min, so a tab left open overnight lets Cloud Run sleep. */
-  private idleSkip(feed: string): boolean {
-    if (!isIdle()) return false;
-    const now = Date.now();
-    if (now - (this.idlePolledAt[feed] ?? 0) < IDLE_POLL_MS) return true;
-    this.idlePolledAt[feed] = now;
-    return false;
   }
 
   /** Called when the tracked symbol set changes: fetch new symbols right away. */

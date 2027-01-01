@@ -7,6 +7,14 @@ Catatan seluruh perubahan proyek dari awal hingga sekarang (terbaru di atas), di
 
 ---
 
+## Januari 2027
+
+| Waktu (WIB) | Commit | Perubahan | Area / File | Oleh |
+| :--- | :--- | :--- | :--- | :--- |
+| 2027-01-01 10:10:18 WIB | (commit ini) | **Timeout halaman**: 10 menit tanpa mouse/sentuh/tombol → layar "Dijeda agar hemat", semua harga/berita berhenti (tanpa permintaan ke server), lanjut otomatis saat ada aktivitas. Sebelumnya: 30 menit lalu tetap cek tiap 5 menit. **Firebase Hosting** disiapkan (`firebase.json`: semua permintaan `assetradar.web.app` → Cloud Run `assetradar`). **Belum di-deploy.** | `src/services/idle.ts`, `marketDataService.ts`, `newsStream.ts`, `src/components/IdlePause.tsx`, `src/App.tsx`, i18n, `firebase.json`, `.firebaserc`, `firebase-public/` | Claude |
+
+---
+
 ## Desember 2026
 
 | Waktu (WIB) | Commit | Perubahan | Area / File | Oleh |

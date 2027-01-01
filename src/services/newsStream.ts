@@ -92,10 +92,8 @@ class NewsStore {
   }
 
   private openStream(): void {
-    if (isIdle()) {
-      this.startPolling();
-      return;
-    }
+    // Timed out: no stream and no polling until the next input
+    if (isIdle()) return;
     this.closeStream();
     this.setState({ status: this.state.items.length ? this.state.status : 'connecting' });
     const es = new EventSource(STREAM_URL);
